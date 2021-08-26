@@ -412,7 +412,7 @@ int SkBmpRLECodec::decodeRLE(const SkImageInfo& dstInfo, void* dst, size_t dstRo
                     // image.
                     if (x + numPixels > width) {
                         SkCodecPrintf("Warning: invalid RLE input.\n");
-                        return y;
+                        //return y;
                     }
 
                     // Also abort if there are not enough bytes
@@ -432,7 +432,7 @@ int SkBmpRLECodec::decodeRLE(const SkImageInfo& dstInfo, void* dst, size_t dstRo
                         }
                     }
                     // Set numPixels number of pixels
-                    while (numPixels > 0) {
+                    while ((numPixels > 0) && (width > x)) {
                         switch(this->bitsPerPixel()) {
                             case 4: {
                                 SkASSERT(fCurrRLEByte < fBytesBuffered);
