@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d31d4b_8405f125",
+        "filename": "src/codec/SkHeifCodec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2021-09-10T20:07:32Z",
+      "side": 1,
+      "message": "This should\u0027ve been called by onGetFrameCount. If you do this, we\u0027ll add an extra unused frame, which is missing most of the information we want.",
+      "range": {
+        "startLine": 358,
+        "startChar": 4,
+        "endLine": 358,
+        "endChar": 34
+      },
+      "revId": "df1171dcb83687c3c5a1db545dccafe912a3eec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
