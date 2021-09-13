@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "310e3576_d592adf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2021-09-13T16:38:26Z",
+      "side": 1,
+      "message": "-1 just because this should go into Skia\u0027s upstream (see skia.org), and landing here could result in conflicts.\n\nThat said, I\u0027ve manually applied the changes and verified that this helps with the image attached to the bug, so it seems reasonable to land in upstream.",
+      "revId": "e3a66c919bec6f1f27928cbf9706feda56c1fae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b857d57_992e3f93",
+        "filename": "src/codec/SkBmpRLECodec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2021-09-13T16:38:26Z",
+      "side": 1,
+      "message": "This comment no longer applies.",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 29
+      },
+      "revId": "e3a66c919bec6f1f27928cbf9706feda56c1fae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995d3295_bf1fb33d",
+        "filename": "src/codec/SkBmpRLECodec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2021-09-13T16:38:26Z",
+      "side": 1,
+      "message": "Please remove this line.",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 35
+      },
+      "revId": "e3a66c919bec6f1f27928cbf9706feda56c1fae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c2766e_93534b9b",
+        "filename": "src/codec/SkBmpRLECodec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2021-09-13T16:38:26Z",
+      "side": 1,
+      "message": "Please remove this line.",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 35
+      },
+      "revId": "e3a66c919bec6f1f27928cbf9706feda56c1fae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
