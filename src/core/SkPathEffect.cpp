@@ -160,7 +160,7 @@ protected:
     bool onFilterPath(SkPath* dst, const SkPath& src, SkStrokeRec* rec,
                       const SkRect* cullRect) const override {
         // use bit-or so that we always call both, even if the first one succeeds
-        return fPE0->filterPath(dst, src, rec, cullRect) |
+        return fPE0->filterPath(dst, src, rec, cullRect) ||
                fPE1->filterPath(dst, src, rec, cullRect);
     }
 
