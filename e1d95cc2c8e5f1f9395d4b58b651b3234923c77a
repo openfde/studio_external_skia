@@ -50,6 +50,23 @@
       "message": "Nat, can you DrNo here? jreck@ suggested landing in this branch for b/197500792. Broadcom devices updating to S are failing CTS, but they\u0027ll pass with this change. (No CTS changes are necessary.)",
       "revId": "e1d95cc2c8e5f1f9395d4b58b651b3234923c77a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb534e2_349b23c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067758
+      },
+      "writtenOn": "2021-12-01T19:48:38Z",
+      "side": 1,
+      "message": "I don\u0027t have drno sadly. Might need to ask around for owners...",
+      "revId": "e1d95cc2c8e5f1f9395d4b58b651b3234923c77a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
