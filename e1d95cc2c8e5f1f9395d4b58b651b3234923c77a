@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d174b7_faee182d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2021-12-01T14:49:50Z",
+      "side": 1,
+      "message": "Cherry-pick to android12-gsi. I added an extra Merged-In line out of caution. (I\u0027m not sure where this would merge; https://android-build.googleplex.com/builds/automerger/graph/project/googleplex-android/platform/external/skia doesn\u0027t include AOSP, and https://android-build.googleplex.com/builds/automerger?tab\u003dbranchMergePaths doesn\u0027t show this one.)",
+      "revId": "e1d95cc2c8e5f1f9395d4b58b651b3234923c77a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
