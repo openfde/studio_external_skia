@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c031b3_41a8dbd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2021-12-22T20:44:28Z",
+      "side": 1,
+      "message": "I\u0027ve uploaded a CL at https://skia-review.googlesource.com/c/skia/+/488296",
+      "parentUuid": "310e3576_d592adf4",
+      "revId": "e3a66c919bec6f1f27928cbf9706feda56c1fae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b857d57_992e3f93",
