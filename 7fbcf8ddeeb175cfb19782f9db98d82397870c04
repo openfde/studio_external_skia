@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9ad7e3_568a3382",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2022-01-10T14:31:00Z",
+      "side": 1,
+      "message": "I\u0027m okay with this so long as we land https://skia-review.googlesource.com/c/skia/+/492537 first.",
+      "revId": "7fbcf8ddeeb175cfb19782f9db98d82397870c04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
