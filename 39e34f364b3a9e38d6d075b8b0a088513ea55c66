@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fb9976_3db06b4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2022-01-26T23:05:48Z",
+      "side": 1,
+      "message": "Cherry-picking some upstream fixes to AOSP.  Added a `Merged-In` tag with the automerger change that pulled them to internal branch.",
+      "revId": "39e34f364b3a9e38d6d075b8b0a088513ea55c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
