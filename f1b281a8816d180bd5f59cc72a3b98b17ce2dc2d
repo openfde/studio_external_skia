@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2452d2_9471c49a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2022-01-27T06:44:35Z",
+      "side": 1,
+      "message": "Oops, didn\u0027t realize there\u0027s no OWNERS file here so the change auto-submitted after the presubmit run.  Happy to fix comments, if any, in a followup.",
+      "revId": "f1b281a8816d180bd5f59cc72a3b98b17ce2dc2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
