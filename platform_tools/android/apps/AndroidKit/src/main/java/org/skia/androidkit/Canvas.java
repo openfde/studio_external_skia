@@ -7,11 +7,6 @@
 
 package org.skia.androidkit;
 
-import org.skia.androidkit.Color;
-import org.skia.androidkit.Matrix;
-import org.skia.androidkit.Paint;
-import org.skia.androidkit.Surface;
-
 public class Canvas {
     private long mNativeInstance;
     private Surface mSurface;
