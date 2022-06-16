@@ -11,8 +11,6 @@ import android.graphics.Bitmap;
 import android.os.Build;
 import android.support.annotation.RequiresApi;
 
-import org.skia.androidkit.Canvas;
-
 public class Surface {
     private long mNativeInstance;
 
