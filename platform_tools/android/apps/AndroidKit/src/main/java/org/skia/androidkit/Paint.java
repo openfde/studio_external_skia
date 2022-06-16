@@ -7,9 +7,6 @@
 
 package org.skia.androidkit;
 
-import org.skia.androidkit.Color;
-import org.skia.androidkit.Shader;
-
 public class Paint {
     private long mNativeInstance;
 

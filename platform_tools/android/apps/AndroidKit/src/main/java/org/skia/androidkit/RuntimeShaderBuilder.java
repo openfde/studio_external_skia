@@ -8,7 +8,6 @@
 package org.skia.androidkit;
 
 import java.lang.String;
-import org.skia.androidkit.Shader;
 
 public class RuntimeShaderBuilder {
     private long mNativeInstance;
