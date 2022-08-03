@@ -27,7 +27,14 @@ static int round_and_clamp(float x) {
     return r;
 }
 
+<<<<<<< HEAD
 DEF_GPUTEST_FOR_VULKAN_CONTEXT(VkYCbcrSampler_DrawImageWithYcbcrSampler, reporter, context_info) {
+=======
+DEF_GPUTEST(VkYCbcrSampler_DrawImageWithYcbcrSampler,
+            reporter,
+            options,
+            CtsEnforcement::kApiLevel_T) {
+>>>>>>> 126446f5df (Update GPU unit tests to identify an enforced CTS version level)
     VkTestHelper testHelper(false);
     if (!testHelper.init()) {
         ERRORF(reporter, "VkTestHelper initialization failed.");
@@ -116,7 +123,11 @@ DEF_GPUTEST_FOR_VULKAN_CONTEXT(VkYCbcrSampler_DrawImageWithYcbcrSampler, reporte
 }
 
 // Verifies that it's not possible to allocate Ycbcr texture directly.
+<<<<<<< HEAD
 DEF_GPUTEST_FOR_VULKAN_CONTEXT(VkYCbcrSampler_NoYcbcrSurface, reporter, context_info) {
+=======
+DEF_GPUTEST(VkYCbcrSampler_NoYcbcrSurface, reporter, options, CtsEnforcement::kApiLevel_T) {
+>>>>>>> 126446f5df (Update GPU unit tests to identify an enforced CTS version level)
     VkTestHelper testHelper(false);
     if (!testHelper.init()) {
         ERRORF(reporter, "VkTestHelper initialization failed.");

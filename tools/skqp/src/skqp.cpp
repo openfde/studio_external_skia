@@ -36,6 +36,7 @@
 #include <regex>
 
 static constexpr char kUnitTestReportPath[] = "unit_tests.txt";
+<<<<<<< HEAD
 static constexpr char kUnitTestsPath[]   = "skqp/unittests.txt";
 
 // Kind of like Python's readlines(), but without any allocation.
@@ -97,32 +98,65 @@ private:
 
 // Returns a list of every unit test to be run.
 static std::vector<SkQP::UnitTest> get_unit_tests(const ExclusionList* exclusionList = nullptr) {
+=======
+
+// Returns a list of every unit test to be run.
+static std::vector<SkQP::UnitTest> get_unit_tests(int enforcedAndroidAPILevel) {
+>>>>>>> 126446f5df (Update GPU unit tests to identify an enforced CTS version level)
     std::vector<SkQP::UnitTest> unitTests;
     for (const skiatest::Test& test : skiatest::TestRegistry::Range()) {
-        if (!test.fNeedsGpu) {
-            continue;
+        const auto ctsMode = test.fCTSEnforcement.eval(enforcedAndroidAPILevel);
+        if (ctsMode != CtsEnforcement::RunMode::kSkip) {
+            SkASSERTF(test.fNeedsGpu, "Non-GPU test was included in SkQP: %s\n", test.fName);
+            unitTests.push_back(&test);
         }
+<<<<<<< HEAD
         if (exclusionList && exclusionList->isExcluded(test.fName)) {
             continue;
         }
         unitTests.push_back(&test);
+=======
+>>>>>>> 126446f5df (Update GPU unit tests to identify an enforced CTS version level)
     }
     auto lt = [](SkQP::UnitTest u, SkQP::UnitTest v) { return strcmp(u->fName, v->fName) < 0; };
     std::sort(unitTests.begin(), unitTests.end(), lt);
     return unitTests;
 }
 
+/**
+ * SkSL error tests are used by CTS to verify that Android's RuntimeShader API fails when certain
+ * shader programs are compiled.  Unlike unit tests these error tests are defined in resource files
+ * not source code.  As such, we are unable to mark each test with a CtsEnforcement value.  This
+ * list of exclusion rules excludes tests based on their file name so that we can have some form of
+ * control for which Android version an SkSL error test is expected to run.
+ */
+static const std::pair<std::regex, CtsEnforcement> sExclusionRulesForSkSLTests[] = {
+        // disable all ES3 tests until AGSL supports it.
+        {std::regex(".*ES3.*"), CtsEnforcement::kNever}};
+
 // Returns a list of every SkSL error test to be run.
 static std::vector<SkQP::SkSLErrorTest> get_sksl_error_tests(SkQPAssetManager* assetManager,
+<<<<<<< HEAD
                                                              const ExclusionList* exclusionList = nullptr) {
+=======
+                                                             int enforcedAndroidAPILevel) {
+>>>>>>> 126446f5df (Update GPU unit tests to identify an enforced CTS version level)
     std::vector<SkQP::SkSLErrorTest> skslErrorTests;
-
     auto iterateFn = [&](const char* directory, const char* extension) {
         std::vector<std::string> paths = assetManager->iterateDir(directory, extension);
         for (const std::string& path : paths) {
             SkString name = SkOSPath::Basename(path.c_str());
+<<<<<<< HEAD
             if (exclusionList && exclusionList->isExcluded(name.c_str())) {
                 continue;
+=======
+            for (auto& exclusionEntry : sExclusionRulesForSkSLTests) {
+                if (std::regex_match(name.c_str(), exclusionEntry.first) &&
+                    exclusionEntry.second.eval(enforcedAndroidAPILevel) ==
+                            CtsEnforcement::RunMode::kSkip) {
+                    continue;
+                }
+>>>>>>> 126446f5df (Update GPU unit tests to identify an enforced CTS version level)
             }
             sk_sp<SkData> shaderText = GetResourceAsData(path.c_str());
             if (!shaderText) {
@@ -146,6 +180,7 @@ static std::vector<SkQP::SkSLErrorTest> get_sksl_error_tests(SkQPAssetManager* a
     return skslErrorTests;
 }
 
+<<<<<<< HEAD
 void ExclusionList::initialize(SkQPAssetManager* assetManager,
                                sk_sp<SkData> dat) {
     fEntries = {};
@@ -203,6 +238,8 @@ void ExclusionList::initialize(SkQPAssetManager* assetManager,
     });
 }
 
+=======
+>>>>>>> 126446f5df (Update GPU unit tests to identify an enforced CTS version level)
 static std::unique_ptr<sk_gpu_test::TestContext> make_test_context(SkQP::SkiaBackend backend) {
     using U = std::unique_ptr<sk_gpu_test::TestContext>;
     switch (backend) {
@@ -299,9 +336,12 @@ void SkQP::init(SkQPAssetManager* assetManager, const char* reportDirectory) {
     SkGraphics::Init();
     gSkFontMgr_DefaultFactory = &ToolUtils::MakePortableFontMgr;
 
+<<<<<<< HEAD
     // Defaults to zero since most checks care if it is greater than a specific value. So this will
     // just default to it being less.
     int minAndroidAPILevel = 0;
+=======
+>>>>>>> 126446f5df (Update GPU unit tests to identify an enforced CTS version level)
 #ifdef SK_BUILD_FOR_ANDROID
     // ro.vendor.api_level contains the minAPI level based on the order defined in
     // docs.partner.android.com/gms/building/integrating/extending-os-upgrade-support-windows
@@ -312,6 +352,7 @@ void SkQP::init(SkQPAssetManager* assetManager, const char* reportDirectory) {
     char minAPIVersionStr[PROP_VALUE_MAX];
     int strLength = __system_property_get("ro.vendor.api_level", minAPIVersionStr);
     if (strLength != 0) {
+<<<<<<< HEAD
         minAndroidAPILevel = atoi(minAPIVersionStr);
     }
 #endif
@@ -325,6 +366,14 @@ void SkQP::init(SkQPAssetManager* assetManager, const char* reportDirectory) {
 
     fUnitTests = get_unit_tests(&exclusionList);
     fSkSLErrorTests = get_sksl_error_tests(assetManager, &exclusionList);
+=======
+        fEnforcedAndroidAPILevel = atoi(minAPIVersionStr);
+    }
+#endif
+
+    fUnitTests = get_unit_tests(fEnforcedAndroidAPILevel);
+    fSkSLErrorTests = get_sksl_error_tests(assetManager, fEnforcedAndroidAPILevel);
+>>>>>>> 126446f5df (Update GPU unit tests to identify an enforced CTS version level)
     fSupportedBackends = get_backends();
 
     print_backend_info((fReportDirectory + "/grdump.txt").c_str(), fSupportedBackends);
@@ -339,7 +388,10 @@ std::vector<std::string> SkQP::executeTest(SkQP::UnitTest test) {
         }
     } r;
     GrContextOptions options;
-    options.fDisableDriverCorrectnessWorkarounds = true;
+    if (test->fCTSEnforcement.eval(fEnforcedAndroidAPILevel) ==
+        CtsEnforcement::RunMode::kRunStrict) {
+        options.fDisableDriverCorrectnessWorkarounds = true;
+    }
     if (test->fContextOptionsProc) {
         test->fContextOptionsProc(&options);
     }
