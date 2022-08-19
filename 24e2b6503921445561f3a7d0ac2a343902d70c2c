@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef8e879_973ff4fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2022-08-19T14:40:09Z",
+      "side": 1,
+      "message": "Greg and I weren\u0027t sure whether this was the right branch (we\u0027ve been advised to merge to an internal branch in the recent past), but according to https://source.android.com/docs/compatibility/cts/development#release-schedule this seems correct.\n\nI have a minor nit, but otherwise lgtm.",
+      "revId": "24e2b6503921445561f3a7d0ac2a343902d70c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ef8c12_5d636f76",
+        "filename": "tests/VkHardwareBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2022-08-19T14:40:09Z",
+      "side": 1,
+      "message": "nit: please add a newline after this line. Normally I wouldn\u0027t have a strong preference, but the upstream CL (at https://skia-review.googlesource.com/c/skia/+/568617) has a newline there, and making it different may result in conflicts.\n\n(Normally this could be dealt with using a `Merged-In` line, but the CL hasn\u0027t merged to internal Android yet for other reasons.)",
+      "revId": "24e2b6503921445561f3a7d0ac2a343902d70c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
