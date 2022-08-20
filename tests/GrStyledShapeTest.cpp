@@ -1644,6 +1644,9 @@ unsigned canonicalize_rrect_start(int s, const SkRRect& rrect) {
     }
 }
 
+// HACK to fix constexpr type errors with define/undef,
+// because in-line changes got merge conflicts in different branches.
+#define constexpr const
 void test_rrect(skiatest::Reporter* r, const SkRRect& rrect) {
     enum Style {
         kFill,
@@ -1890,6 +1893,7 @@ void test_rrect(skiatest::Reporter* r, const SkRRect& rrect) {
         }
     }
 }
+#undef constexpr
 
 DEF_TEST(GrStyledShape_lines, r) {
     static constexpr SkPoint kA { 1,  1};
