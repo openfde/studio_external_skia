@@ -33,6 +33,23 @@
       "message": "original cl https://skia-review.googlesource.com/c/skia/+/518278",
       "revId": "550e34e27a12070d48eb4d15dea8032a75801a2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b7d095_9338b4dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1222074
+      },
+      "writtenOn": "2022-09-01T23:56:53Z",
+      "side": 1,
+      "message": "Please add valid ref bug number to the CL",
+      "revId": "550e34e27a12070d48eb4d15dea8032a75801a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
