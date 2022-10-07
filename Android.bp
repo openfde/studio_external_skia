@@ -115,6 +115,7 @@ cc_defaults {
         "-DSKIA_DLL",
         "-DSKIA_IMPLEMENTATION=1",
         "-D_FORTIFY_SOURCE=1",
+        "-Wno-array-parameter",
         "-Wno-attributes",
         "-Wno-implicit-fallthrough",
         "-Wno-missing-field-initializers",
@@ -1923,6 +1924,8 @@ cc_defaults {
         "modules/skshaper/include/",
     ],
 
+    cflags: ["-Wno-array-parameter"],
+
     srcs: [
         "gm/3d.cpp",
         "gm/aaa.cpp",
@@ -3199,6 +3202,7 @@ cc_library_shared {
         "-DSKIA_DLL",
         "-DSKIA_IMPLEMENTATION=1",
         "-D_FORTIFY_SOURCE=1",
+        "-Wno-array-parameter",
         "-Wno-attributes",
         "-Wno-implicit-fallthrough",
         "-Wno-missing-field-initializers",
