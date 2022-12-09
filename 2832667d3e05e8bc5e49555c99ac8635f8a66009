@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e298681_82b99d62",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1978766
+      },
+      "writtenOn": "2022-12-09T22:32:11Z",
+      "side": 1,
+      "message": "Even with this the symbols aren\u0027t found; https://android-build.googleplex.com/builds/pending/P45704138/aosp_riscv64-userdebug/latest/view/logs/build.log\n\n```\nld.lld: error: undefined hidden symbol: SkSL::instance\n\u003e\u003e\u003e referenced by SkSLSPIRVCodeGenerator.cpp:0 (external/skia/src/sksl/codegen/SkSLSPIRVCodeGenerator.cpp:0)\n\u003e\u003e\u003e               lto.tmp:(SkSL::SPIRVCodeGenerator::writeVariableReference(SkSL::VariableReference const\u0026, SkSL::OutputStream\u0026))\n\u003e\u003e\u003e referenced by SkSLSPIRVCodeGenerator.cpp:2076 (external/skia/src/sksl/codegen/SkSLSPIRVCodeGenerator.cpp:2076)\n\u003e\u003e\u003e               lto.tmp:(SkSL::SPIRVCodeGenerator::writeVariableReference(SkSL::VariableReference const\u0026, SkSL::OutputStream\u0026))\n\u003e\u003e\u003e referenced by functional:678 (external/libcxx/include/functional:678)\n\u003e\u003e\u003e               lto.tmp:(SkSL::SPIRVCodeGenerator::writeIntrinsicCall(SkSL::FunctionCall const\u0026, SkSL::OutputStream\u0026))\n\u003e\u003e\u003e referenced 36 more times\n\n```",
+      "revId": "2832667d3e05e8bc5e49555c99ac8635f8a66009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
