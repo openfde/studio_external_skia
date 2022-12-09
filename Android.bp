@@ -157,7 +157,15 @@ cc_defaults {
     local_include_dirs: [
         "",
         "include/third_party/skcms",
-    ]
+    ],
+    arch: {
+        // TODO(b/254713216): undefined symbol in BufferedTextOutput::getBuffer
+        riscv64: {
+            lto: {
+                thin: false,
+            },
+        },
+    },
 }
 
 cc_library_static {
@@ -928,6 +936,14 @@ cc_library_static {
     export_include_dirs: [
         "renderengine",
     ],
+    arch: {
+        // TODO(b/254713216): undefined symbol in BufferedTextOutput::getBuffer
+        riscv64: {
+            lto: {
+                thin: false,
+            },
+        },
+    },
 }
 
 cc_library_static {
@@ -1803,7 +1819,14 @@ cc_library_static {
         ],
       },
     },
-
+    arch: {
+        // TODO(b/254713216): undefined symbol in BufferedTextOutput::getBuffer
+        riscv64: {
+            lto: {
+                thin: false,
+            },
+        },
+    },
     defaults: ["skia_deps",
                "skia_defaults",
     ],
@@ -4925,7 +4948,15 @@ cc_library_shared {
           "libwebp-decode",
           "libwebp-encode",
           "libwuffs_mirror_release_c",
-    ]
+    ],
+    arch: {
+        // TODO(b/254713216): undefined symbol in BufferedTextOutput::getBuffer
+        riscv64: {
+            lto: {
+                thin: false,
+            },
+        },
+    },
 }
 
 android_test {
