@@ -69,6 +69,9 @@ cc_defaults {
             srcs: [
                 "src/opts/SkOpts_crc32.cpp",
             ],
+            sanitize: {
+                memtag_stack: false,
+            },
         },
 
         x86: {
