@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb83d3d_8e763426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353049
+      },
+      "writtenOn": "2023-04-07T21:27:14Z",
+      "side": 1,
+      "message": "Some background for this patch.\n\nWhen running the following test (Android 13 R3 CTS), it fails on Nvidia platform.\n\nadb shell am instrument -w -e class \u0027org.skia.skqp.SkQPRunner#UnitTest_GrSurfaceRenderability\u0027 org.skia.skqp/androidx.test.runner.AndroidJUnitRunner\n\nWhen the program started and at the initializing stage, it looks like the driver correctness workaround is turned off and the GrGLCaps::applyDriverCorrectnessWorkarounds() is not called, so the following code is not called.\n\n    if (ctxInfo.vendor() \u003d\u003d GrGLVendor::kNVIDIA) {\n        formatWorkarounds-\u003efDontDisableTexStorageOnAndroid \u003d true;\n    }\n\nWhen running the GrSurfaceRenderability test case, the format is OpenGL-LUMINANCE8 (0x8040) and it is texturable, but the test can\u0027t create a texture for this format, so test failed.\n\nThe test is using the glTexImage2D() to create texture for LUMINANCE8 format and driver returns 0x501 error which is GL_INVALID_VALUE. The driver\u0027s behavior is expected based on the spec here:\nhttps://registry.khronos.org/OpenGL-Refpages/gl4/html/glTexImage2D.xhtml\nGL_INVALID_VALUE is generated if internalformat is not one of the accepted resolution and format symbolic constants.\n\nWhen the internalFormat is LUMINANCE8 (0x8040), it is not an accepted parameter by glTexImage2D.\n\nBased on the analysis, it is a test issue. The test should use the glTexStorage2D() rather than glTexImage2D() for this format.\n\nAfter applied this patch, the test passed.\n\n\nBTW, when running the same test in the skia_dm binary, the test is always passing, because the GrGLCaps::applyDriverCorrectnessWorkarounds() is called.\nadb shell \"/data/nativetest64/skia_dm/skia_dm -m GrSurfaceRenderability\"\n\n\nCan I have someone to review? Thanks in advance.",
+      "revId": "493df63308002dd6ec6ef0c43618b086ad371218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
