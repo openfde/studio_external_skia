@@ -33,6 +33,24 @@
       "message": "Add Leon Scroggins, Brian Osman, Derek Sollenberger and John Reck for comment and review.\nPlz loop the right one if you know the code owners.\nThanks!",
       "revId": "493df63308002dd6ec6ef0c43618b086ad371218",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28085c55_281a9992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2023-04-07T21:41:04Z",
+      "side": 1,
+      "message": "Can you report this as a skia issue at skbug.com instead please? HWUI intentionally doesn\u0027t want to enable driver workarounds as a forcing-function for driver quality. It sounds like the issue here is just a regular skia bug instead of a driver bug, and so should be addressed in terms of fixing the test instead of enabling driver workarounds.",
+      "parentUuid": "ddb83d3d_8e763426",
+      "revId": "493df63308002dd6ec6ef0c43618b086ad371218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
