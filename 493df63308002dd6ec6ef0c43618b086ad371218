@@ -51,6 +51,24 @@
       "parentUuid": "ddb83d3d_8e763426",
       "revId": "493df63308002dd6ec6ef0c43618b086ad371218",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e63794b_f487356a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353049
+      },
+      "writtenOn": "2023-04-07T22:16:03Z",
+      "side": 1,
+      "message": "Thanks, John.\nI created one https://bugs.chromium.org/p/skia/issues/detail?id\u003d14247 and waiting for Skia team\u0027s reply.\nWill keep this patch for discussing purpose for now.",
+      "parentUuid": "28085c55_281a9992",
+      "revId": "493df63308002dd6ec6ef0c43618b086ad371218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
