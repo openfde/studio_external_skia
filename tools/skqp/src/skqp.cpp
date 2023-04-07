@@ -326,7 +326,7 @@ std::vector<std::string> SkQP::executeTest(SkQP::UnitTest test) {
         }
     } r;
     GrContextOptions options;
-    options.fDisableDriverCorrectnessWorkarounds = true;
+    options.fDisableDriverCorrectnessWorkarounds = false;
     if (test->fContextOptionsProc) {
         test->fContextOptionsProc(&options);
     }
