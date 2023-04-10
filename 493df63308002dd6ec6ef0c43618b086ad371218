@@ -69,6 +69,24 @@
       "parentUuid": "28085c55_281a9992",
       "revId": "493df63308002dd6ec6ef0c43618b086ad371218",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5480e3_e1106344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2023-04-10T14:15:39Z",
+      "side": 1,
+      "message": "Thanks for the report! I\u0027ve assigned it to our triager for the week.",
+      "parentUuid": "5e63794b_f487356a",
+      "revId": "493df63308002dd6ec6ef0c43618b086ad371218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
