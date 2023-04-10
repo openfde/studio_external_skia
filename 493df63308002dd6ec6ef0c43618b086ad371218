@@ -87,6 +87,24 @@
       "parentUuid": "5e63794b_f487356a",
       "revId": "493df63308002dd6ec6ef0c43618b086ad371218",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf212ae_9d1bc0ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963966
+      },
+      "writtenOn": "2023-04-10T16:08:35Z",
+      "side": 1,
+      "message": "Thank you for the bug report. GPU triager here. I replied on the bug itself, but this change should not go through. The SkQP is intended to demonstrate driver issues that lead to us having to have driver workarounds, so while enabling the workarounds for SkQP may lead to passing results, it would be misleading and defeat the purpose.",
+      "parentUuid": "cc5480e3_e1106344",
+      "revId": "493df63308002dd6ec6ef0c43618b086ad371218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
