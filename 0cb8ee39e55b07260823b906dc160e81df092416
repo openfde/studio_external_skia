@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95f8d9c_3acd72d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2023-06-01T18:27:58Z",
+      "side": 1,
+      "message": "These conflicts are due to various CLs that did not land in `android/t-release`, including (at least):\n- I561bb62fe2b6b814ba80fbc492d3885bbcd6b65b\n- I0dd31059b7f7d60c86f7fb9a739cf5ed3b29437d\n- ag/Ic74dc31cf80aacf81272018b28bd28510f432261\n- ag/If2dc4749c5f007ed900108070a7a2e7d06f39714",
+      "revId": "0cb8ee39e55b07260823b906dc160e81df092416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
