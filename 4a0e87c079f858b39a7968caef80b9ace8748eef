@@ -34,6 +34,24 @@
       "parentUuid": "30eb2bbb_a1d33a78",
       "revId": "4a0e87c079f858b39a7968caef80b9ace8748eef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01e918d_33b1f856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2023-06-01T18:30:48Z",
+      "side": 1,
+      "message": "No - you can see the conflicts in the diff from patchset 1 - 2.",
+      "parentUuid": "7b782a23_24b0b96c",
+      "revId": "4a0e87c079f858b39a7968caef80b9ace8748eef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
