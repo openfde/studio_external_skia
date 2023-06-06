@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "067826df_e40c15ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1964076
+      },
+      "writtenOn": "2023-06-06T18:32:25Z",
+      "side": 1,
+      "message": "It looks like there were issues with this the last time I tried to submit (sorry I never got back it). Has any of that been addressed in this new CL?",
+      "revId": "9c73a952485c94d5f21accbf3b1dd56ee0a9db43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
