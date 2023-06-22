@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52bc2396_ec4c4f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2023-06-22T19:14:38Z",
+      "side": 1,
+      "message": "How critical is it to get this change in before the next push to AOSP? (This CL is already in `udc-dev`.) I\u0027m concerned this will introduce conflicts. In particular, https://skia-review.googlesource.com/c/skia/+/528156 moves this file to a new location, so I\u0027m guessing that the AOSP push will have conflicts.",
+      "revId": "d12b3eacfe1872d36bf58798011916d17fb9cb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
