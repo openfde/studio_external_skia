@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19a8328_8f788907",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2023-06-22T15:38:55Z",
+      "side": 1,
+      "message": "@rossyeh@google.com, can you clarify where this will restrict merging from?\n\nAccording to [this page](https://g3doc.corp.google.com/wireless/android/partner/compatibility/g3doc/releasing/android-u/udc-release.md#when-drno-is-enabled), `RESTRICT AUTOMERGE` will prevent this CL from merging to `git_udc-dev` (but not `git_tm-dev`, if I\u0027m understanding correctly). This is fine (even if it merges into `git_tm-dev`).\n\nI would\u0027ve expected `RESTRICT AUTOMERGE` to prevent it from merging into `aosp-master` and eventually `git_master`, but the fact that this page is explicit about the former and leaves out the latter makes me question it. Can you confirm?\n\nIf this merges into the latter, it will cause conflicts. But it looks like `git_udc-dev` hasn\u0027t made it to `aosp-master` yet, so there\u0027s not a natural CL to use in `Merged-In`. (This CL doesn\u0027t exist in latter branches, but the Skia roll that includes https://skia-review.googlesource.com/c/skia/+/522358 seemed like a natural one to use, since we don\u0027t want to remove the `SkSLErrorTest`s from a branch that has the CL that adds them.) I *could* use I595c903322e15223071f1ef189fb9a42896d03ab, which is just currently at the tip of `aosp-master` and *not* in this branch, by inspection.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "40c7c09a4d04e57c99c5cd5b0f0ea2765ec2695d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
