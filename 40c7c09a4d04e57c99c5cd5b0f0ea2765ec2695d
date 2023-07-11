@@ -22,6 +22,30 @@
       },
       "revId": "40c7c09a4d04e57c99c5cd5b0f0ea2765ec2695d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b041be75_78fc1a85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1089769
+      },
+      "writtenOn": "2023-07-11T02:45:05Z",
+      "side": 1,
+      "message": "mirror-aosp-main \u003d\u003d\u003e udc-mainline-prod \u003d\u003d\u003e master\n\nBoth the arrows are \"DO NOT MERGE RESPECTED\" so I believe the `RESTRICT AUTOMERGE` tag works as intended. This change does not flow into U and beyond.",
+      "parentUuid": "b19a8328_8f788907",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "40c7c09a4d04e57c99c5cd5b0f0ea2765ec2695d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
