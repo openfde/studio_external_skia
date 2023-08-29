@@ -18,5 +18,6 @@ found in the LICENSE file.
 <test class="com.android.tradefed.testtype.AndroidJUnitTest" >
 <option name="package" value="org.skia.skqp" />
 <option name="runtime-hint" value="7m" />
+<option name="test-timeout" value="900000" />
 </test>
 </configuration>
