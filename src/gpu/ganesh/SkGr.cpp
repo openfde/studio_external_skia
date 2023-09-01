@@ -317,6 +317,7 @@ static inline float dither_range_for_config(GrColorType dstColorType) {
         // 10 bit
         case GrColorType::kRGBA_1010102:
         case GrColorType::kBGRA_1010102:
+        case GrColorType::kRGBA_10x6:
             return 1 / 1023.f;
         // 16 bit
         case GrColorType::kAlpha_16:

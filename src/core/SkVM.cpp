@@ -1212,6 +1212,7 @@ namespace skvm {
             case kRGB_101010x_SkColorType:    return {UNORM, 10,10,10,0,  0,10,20, 0};
             case kBGR_101010x_SkColorType:    return {UNORM, 10,10,10,0, 20,10, 0, 0};
             case kBGR_101010x_XR_SkColorType: return { XRNG, 10,10,10,0, 20,10, 0, 0};
+            case kRGBA_10x6_SkColorType:      return {UNORM, 10,10,10,10, 0,10,20,30};
 
             case kR8G8_unorm_SkColorType:   return {UNORM,  8, 8,0, 0, 0, 8,0,0};
             case kR16G16_unorm_SkColorType: return {UNORM, 16,16,0, 0, 0,16,0,0};
