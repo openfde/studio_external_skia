@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52bfb65_80859a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-09-05T15:08:16Z",
+      "side": 1,
+      "message": "Thank you for proposing this. Noted on the bug but sharing here too: this max 60 second limit is strictly enforced elsewhere in some testing scenarios that we value, so I\u0027m quite hesitant to make them diverge. Thankfully we have another fix that involves splitting test cases into smaller parts -- more info on the bug.",
+      "revId": "8e9addac3d45fa4b68c675aec856fc8859e9b158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
