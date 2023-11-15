@@ -16,6 +16,24 @@
       "message": "What\u0027s the build failure? Is it hard/time-consuming to fix?\n\nThis file will be overwritten internally, which may cause conflicts. I\u0027d prefer to make the change upstream in [`gn_to_bp.py`](https://skia.googlesource.com/skia/+/refs/heads/main/gn/gn_to_bp.py) to prevent this from being overwritten. (More details on making Skia changes are at skia.org.)",
       "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe0814b_4a33b41e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2023-11-15T21:05:33Z",
+      "side": 1,
+      "message": "My plan was to:\n1. pin all problematic projects to C++17\n2. bump default to C++20\n3. fix previously pinned projects and revert pin changes if feasible\n\nI can pull error message for you later (I\u0027m building something else right now) and we\u0027ll figure out the best way forward.",
+      "parentUuid": "edae3302_2bd6571f",
+      "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
