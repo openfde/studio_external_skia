@@ -70,6 +70,24 @@
       "parentUuid": "3196bc73_9a45ef3d",
       "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5ae888_b041e5e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2023-11-16T17:05:37Z",
+      "side": 1,
+      "message": "Build failures: https://paste.googleplex.com/6306581164064768?raw\n\nLooks like there\u0027s two kinds of them (`popcount` and `-Wambiguous-reversed-operator`) - I tried fixing the first one and it wasn\u0027t trivial.",
+      "parentUuid": "79148ae0_790c288d",
+      "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
