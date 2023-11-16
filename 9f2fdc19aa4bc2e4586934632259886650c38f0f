@@ -88,6 +88,24 @@
       "parentUuid": "79148ae0_790c288d",
       "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9679c65d_a141f9d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2023-11-16T20:32:50Z",
+      "side": 1,
+      "message": "the first one is trivial to fix ( see https://googleplex-android-review.git.corp.google.com/c/platform/external/skia/+/25384396 ) but the issue is it\u0027s from an upstream upstream github project. They\u0027ve already changed how this works in a way that\u0027d be controllable at build time via a secondary define, which works too, but rolling that dependency update isn\u0027t then itself trivial",
+      "parentUuid": "de5ae888_b041e5e1",
+      "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
