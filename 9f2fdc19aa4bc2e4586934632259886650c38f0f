@@ -106,6 +106,24 @@
       "parentUuid": "de5ae888_b041e5e1",
       "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7928a01b_c349f5df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2023-11-16T20:51:32Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t know about `__cpp_lib_bitops`. Anyway, Leon\u0027s change will work too, but it\u0027s waiting for a reviewer to be assigned.",
+      "parentUuid": "9679c65d_a141f9d5",
+      "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
