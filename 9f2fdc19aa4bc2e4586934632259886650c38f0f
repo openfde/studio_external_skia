@@ -52,6 +52,24 @@
       "parentUuid": "8fe0814b_4a33b41e",
       "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79148ae0_790c288d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2023-11-16T15:43:56Z",
+      "side": 1,
+      "message": "Uploaded https://skia-review.googlesource.com/c/skia/+/779876 to Skia upstream.",
+      "parentUuid": "3196bc73_9a45ef3d",
+      "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
