@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85526e1e_c9aaa2b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2023-11-17T21:51:39Z",
+      "side": 1,
+      "message": "Bypassing lint: fixing OWNERS file is out of scope of this CL.",
+      "revId": "26cacf6c374d2ce9128464e5fe5a36af1bfb2fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
