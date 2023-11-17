@@ -196,6 +196,24 @@
       "parentUuid": "3c672b2b_089a5817",
       "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c097bd_e6a14260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2023-11-17T20:56:43Z",
+      "side": 1,
+      "message": "Sounds good. Let me just line-perfect the change to be exact same as upstream.",
+      "parentUuid": "8b701e22_a963abeb",
+      "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
