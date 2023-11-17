@@ -124,6 +124,24 @@
       "parentUuid": "9679c65d_a141f9d5",
       "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54db2add_73a9c985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2023-11-17T15:58:54Z",
+      "side": 1,
+      "message": "Upstream change is merged. When can I expect it to bubble up to AOSP main?",
+      "parentUuid": "7928a01b_c349f5df",
+      "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
