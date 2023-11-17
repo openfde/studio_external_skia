@@ -160,6 +160,24 @@
       "parentUuid": "54db2add_73a9c985",
       "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c672b2b_089a5817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2023-11-17T19:49:44Z",
+      "side": 1,
+      "message": "It\u0027s already rolled to internal main: http://ag/25411032\n\nQuestion: should I cherry-pick http://ag/25411032 to AOSP main or modify this change to resemble Android.bp changes from roll? The difference would be about not carrying-over `version` tag from `METADATA` (I don\u0027t think it would be correct if I only CP this one change and not all others).",
+      "parentUuid": "93be5d25_ce6b89b9",
+      "revId": "9f2fdc19aa4bc2e4586934632259886650c38f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
