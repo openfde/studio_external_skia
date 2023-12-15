@@ -81,9 +81,6 @@ std::vector<DecoderProc>* decoders() {
     #ifdef SK_CODEC_DECODES_WEBP
         { SkWebpCodec::IsWebp, SkWebpCodec::MakeFromStream },
     #endif
-    #ifdef SK_HAS_WUFFS_LIBRARY
-        { SkWuffsCodec_IsFormat, SkWuffsCodec_MakeFromStream },
-    #endif
     #ifdef SK_CODEC_DECODES_PNG
         { SkIcoCodec::IsIco, SkIcoCodec::MakeFromStream },
     #endif
@@ -162,6 +159,11 @@ std::unique_ptr<SkCodec> SkCodec::MakeFromStream(
     }
 #endif
 
+#ifdef SK_HAS_WUFFS_LIBRARY
+    if (SkWuffsCodec_IsFormat(buffer, bytesRead)) {
+        return SkWuffsCodec_MakeFromStream(std::move(stream), selectionPolicy, outResult);
+    }
+#endif
     for (DecoderProc proc : *decoders()) {
         if (proc.IsFormat(buffer, bytesRead)) {
             return proc.MakeFromStream(std::move(stream), outResult);
