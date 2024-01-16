@@ -283,6 +283,7 @@ static GrBackendTexture make_gl_backend_texture(
     SkASSERT(backendFormat.isValid());
     textureInfo.fTarget = target;
     textureInfo.fFormat = GrGLFormatToEnum(backendFormat.asGLFormat());
+    textureInfo.fProtected = isProtectedContent ? GrProtected::kYes : GrProtected::kNo;
 
     *deleteProc = delete_gl_texture;
     *updateProc = update_gl_texture;

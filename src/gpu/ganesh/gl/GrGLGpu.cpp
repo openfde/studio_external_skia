@@ -830,7 +830,7 @@ sk_sp<GrTexture> GrGLGpu::onWrapRenderableBackendTexture(const GrBackendTexture&
 
     sk_sp<GrGLTextureRenderTarget> texRT(GrGLTextureRenderTarget::MakeWrapped(
             this, sampleCnt, desc, backendTex.getGLTextureParams(), rtIDs, cacheable,
-            mipmapStatus, backendTex.getLabel()));
+            mipmapStatus, backendTex.getLabel(), backendTex.isProtected() ? GrProtected::kYes : GrProtected::kNo));
     texRT->baseLevelWasBoundToFBO();
     return std::move(texRT);
 }

@@ -43,7 +43,8 @@ public:
                                                       const GrGLRenderTarget::IDs&,
                                                       GrWrapCacheable,
                                                       GrMipmapStatus,
-                                                      std::string_view label);
+                                                      std::string_view label,
+                                                      GrProtected isProtected);
 
     GrBackendFormat backendFormat() const override {
         // It doesn't matter if we take the texture or render target path, so just pick texture.
@@ -70,7 +71,8 @@ private:
                             const GrGLRenderTarget::IDs& ids,
                             GrWrapCacheable,
                             GrMipmapStatus,
-                            std::string_view label);
+                            std::string_view label,
+                            GrProtected isProtected);
 
     size_t onGpuMemorySize() const override;
 

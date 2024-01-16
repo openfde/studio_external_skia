@@ -33,8 +33,9 @@ GrGLTextureRenderTarget::GrGLTextureRenderTarget(GrGLGpu* gpu,
                                                  const GrGLRenderTarget::IDs& rtIDs,
                                                  GrWrapCacheable cacheable,
                                                  GrMipmapStatus mipmapStatus,
-                                                 std::string_view label)
-        : GrSurface(gpu, texDesc.fSize, GrProtected::kNo, label)
+                                                 std::string_view label,
+                                                 GrProtected isProtected)
+        : GrSurface(gpu, texDesc.fSize, isProtected, label)
         , GrGLTexture(gpu, texDesc, std::move(parameters), mipmapStatus, label)
         , GrGLRenderTarget(gpu, texDesc.fSize, texDesc.fFormat, sampleCount, rtIDs, label) {
     this->registerWithCacheWrapped(cacheable);
@@ -69,7 +70,8 @@ sk_sp<GrGLTextureRenderTarget> GrGLTextureRenderTarget::MakeWrapped(
         const GrGLRenderTarget::IDs& rtIDs,
         GrWrapCacheable cacheable,
         GrMipmapStatus mipmapStatus,
-        std::string_view label) {
+        std::string_view label,
+        GrProtected isProtected) {
     return sk_sp<GrGLTextureRenderTarget>(
             new GrGLTextureRenderTarget(gpu,
                                         sampleCount,
@@ -78,7 +80,8 @@ sk_sp<GrGLTextureRenderTarget> GrGLTextureRenderTarget::MakeWrapped(
                                         rtIDs,
                                         cacheable,
                                         mipmapStatus,
-                                        label));
+                                        label,
+                                        isProtected));
 }
 
 size_t GrGLTextureRenderTarget::onGpuMemorySize() const {
