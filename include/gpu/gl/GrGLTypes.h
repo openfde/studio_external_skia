@@ -180,6 +180,7 @@ struct GrGLTextureInfo {
     GrGLenum fTarget;
     GrGLuint fID;
     GrGLenum fFormat = 0;
+    GrProtected fProtected = GrProtected::kNo;
 
     bool operator==(const GrGLTextureInfo& that) const {
         return fTarget == that.fTarget && fID == that.fID && fFormat == that.fFormat;
