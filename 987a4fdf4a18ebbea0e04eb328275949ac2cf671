@@ -16,6 +16,23 @@
       "message": "I can CR+1, but not CR+2",
       "revId": "987a4fdf4a18ebbea0e04eb328275949ac2cf671",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009c0adf_1c012acc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2024-02-09T16:02:16Z",
+      "side": 1,
+      "message": "Slightly hesitant about the implications of this, lets discuss a little more on the bug first.",
+      "revId": "987a4fdf4a18ebbea0e04eb328275949ac2cf671",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
