@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4e85fb_42450033",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1703906
+      },
+      "writtenOn": "2024-02-09T12:52:34Z",
+      "side": 1,
+      "message": "I can CR+1, but not CR+2",
+      "revId": "987a4fdf4a18ebbea0e04eb328275949ac2cf671",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
