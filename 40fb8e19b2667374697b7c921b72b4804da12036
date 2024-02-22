@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec173a0_a3b37821",
+        "filename": "src/core/SkStream.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1064518
+      },
+      "writtenOn": "2024-02-22T16:26:50Z",
+      "side": 1,
+      "message": "This CL is the fix for https://skia-review.googlesource.com/c/skia/+/813117 which changed this to `sk_malloc_canfail`. While this change would have been a fine clean-up, there isn\u0027t any particular reason to apply it without that change as well.",
+      "range": {
+        "startLine": 557,
+        "startChar": 31,
+        "endLine": 557,
+        "endChar": 46
+      },
+      "revId": "40fb8e19b2667374697b7c921b72b4804da12036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
