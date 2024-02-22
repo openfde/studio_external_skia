@@ -22,6 +22,30 @@
       },
       "revId": "40fb8e19b2667374697b7c921b72b4804da12036",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329def11_d09252d1",
+        "filename": "src/core/SkStream.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1064518
+      },
+      "writtenOn": "2024-02-22T16:37:28Z",
+      "side": 1,
+      "message": "Just to be clear, you\u0027ll want to apply both\n\nhttps://skia-review.googlesource.com/c/skia/+/813117\nhttps://skia-review.googlesource.com/c/skia/+/813878 (this change at PS1)\n\nat the same time. The need for these changes to be cherry-picked wasn\u0027t considered so there was just a fix-forward instead of a revert and re-land.",
+      "parentUuid": "dec173a0_a3b37821",
+      "range": {
+        "startLine": 557,
+        "startChar": 31,
+        "endLine": 557,
+        "endChar": 46
+      },
+      "revId": "40fb8e19b2667374697b7c921b72b4804da12036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
