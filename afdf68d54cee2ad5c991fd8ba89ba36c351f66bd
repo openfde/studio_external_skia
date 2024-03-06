@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b1ae31_e47d5bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1703906
+      },
+      "writtenOn": "2024-03-06T13:21:24Z",
+      "side": 1,
+      "message": "Re-assining to folks who know Android better than me",
+      "revId": "afdf68d54cee2ad5c991fd8ba89ba36c351f66bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
