@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc015677_9eead323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2024-03-22T17:04:55Z",
+      "side": 1,
+      "message": "This will be overwritten by upstream, so I\u0027ve uploaded [Remove useless `neon:` clause.](https://skia-review.googlesource.com/c/skia/+/831176). Then maybe this should have a `Merged-In` clause?",
+      "revId": "bc2fe1a0e2f14a61a635ea47a98876c96c52ed37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
