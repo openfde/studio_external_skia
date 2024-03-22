@@ -34,6 +34,24 @@
       "parentUuid": "dc015677_9eead323",
       "revId": "bc2fe1a0e2f14a61a635ea47a98876c96c52ed37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d6b38b5_6f2befa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2024-03-22T18:44:25Z",
+      "side": 1,
+      "message": "That depends on how long you can wait. Skia merges to Android internal first, and that gets merged to AOSP less frequently. (Though I think it\u0027s more often now that it has been in the past? I don\u0027t see any harm landing this, except that perhaps it could cause a merge conflict without `Merged-In`?",
+      "parentUuid": "e91dd962_87e0c70b",
+      "revId": "bc2fe1a0e2f14a61a635ea47a98876c96c52ed37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
