@@ -16,6 +16,24 @@
       "message": "This will be overwritten by upstream, so I\u0027ve uploaded [Remove useless `neon:` clause.](https://skia-review.googlesource.com/c/skia/+/831176). Then maybe this should have a `Merged-In` clause?",
       "revId": "bc2fe1a0e2f14a61a635ea47a98876c96c52ed37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91dd962_87e0c70b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2024-03-22T17:35:51Z",
+      "side": 1,
+      "message": "or i can just abandon this and wait ... there\u0027s quite a lot more to clean up before we can actually remove this from the build system (and you\u0027re only the second person to actually look at one of the subset i\u0027ve uploaded patches for so far!).\n\nsounds like it makes life easier (and less error-prone) for everyone if i just abandon and wait for your next update?",
+      "parentUuid": "dc015677_9eead323",
+      "revId": "bc2fe1a0e2f14a61a635ea47a98876c96c52ed37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
