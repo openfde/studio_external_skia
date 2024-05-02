@@ -98,11 +98,9 @@ cc_defaults {
     name: "skia_defaults",
     defaults: ["skia_arch_defaults"],
     cflags: [
-        "-U_FORTIFY_SOURCE",
         "-DATRACE_TAG=ATRACE_TAG_VIEW",
         "-DSKIA_DLL",
         "-DSKIA_IMPLEMENTATION=1",
-        "-D_FORTIFY_SOURCE=1",
         "-Wno-attributes",
         "-Wno-implicit-fallthrough",
         "-Wno-missing-field-initializers",
@@ -3348,11 +3346,9 @@ cc_library_shared {
     ],
 
     cflags: [
-        "-U_FORTIFY_SOURCE",
         "-DATRACE_TAG=ATRACE_TAG_VIEW",
         "-DSKIA_DLL",
         "-DSKIA_IMPLEMENTATION=1",
-        "-D_FORTIFY_SOURCE=1",
         "-Wno-attributes",
         "-Wno-implicit-fallthrough",
         "-Wno-missing-field-initializers",
