@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc59737b_a2851732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2024-07-23T15:12:46Z",
+      "side": 1,
+      "message": "Note for posterity: reverted in https://r.android.com/3190050 (linking here since it had to be created manually to bypass on-upload validation done by Gerrit\u0027s `code-owners` plugin.)\n\nFiled https://issuetracker.google.com/354924060 to follow up.",
+      "revId": "49bff73e535cf4228bc22d821a79b4321c0e4de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
