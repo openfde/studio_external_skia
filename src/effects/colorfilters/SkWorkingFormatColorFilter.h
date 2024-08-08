@@ -47,6 +47,7 @@ private:
     SK_FLATTENABLE_HOOKS(SkWorkingFormatColorFilter)
 
     void flatten(SkWriteBuffer& buffer) const override;
+    bool onAsAColorMode(SkColor*, SkBlendMode*) const override;
 
     sk_sp<SkColorFilter> fChild;
     skcms_TransferFunction fTF;

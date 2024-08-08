@@ -134,6 +134,10 @@ void SkWorkingFormatColorFilter::flatten(SkWriteBuffer& buffer) const {
     }
 }
 
+bool SkWorkingFormatColorFilter::onAsAColorMode(SkColor* color, SkBlendMode* mode) const {
+    return fChild->asAColorMode(color, mode);
+}
+
 sk_sp<SkFlattenable> SkWorkingFormatColorFilter::CreateProc(SkReadBuffer& buffer) {
     sk_sp<SkColorFilter> child = buffer.readColorFilter();
     bool useDstTF = buffer.readBool(), useDstGamut = buffer.readBool(),
