@@ -16,6 +16,24 @@
       "message": "Thanks for the submission. There are some subtle issues here, but I\u0027m okay with implementing this, and documenting the problems in comments. The change needs to be made in upstream Skia repo, which I\u0027ve done here: http://review.skia.org/890318",
       "revId": "7dfa1a0c1ccdb4c4d37fe9506dd9cf3e9d05398d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c44004b_6539c801",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111168
+      },
+      "writtenOn": "2024-08-16T14:58:23Z",
+      "side": 1,
+      "message": "I\u0027ve landed the fix in Skia, and that has rolled into Android\u0027s main branch.",
+      "parentUuid": "06f048a6_f7fe1be3",
+      "revId": "7dfa1a0c1ccdb4c4d37fe9506dd9cf3e9d05398d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
