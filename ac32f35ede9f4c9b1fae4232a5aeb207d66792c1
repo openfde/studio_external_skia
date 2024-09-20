@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2733186_28e95336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2024-09-20T14:42:04Z",
+      "side": 1,
+      "message": "I see this was an intermediate CL so testing a revert is part of the investigation process, but heads up this code is very much unrelated to the failure seen in b/368427456.",
+      "revId": "ac32f35ede9f4c9b1fae4232a5aeb207d66792c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
