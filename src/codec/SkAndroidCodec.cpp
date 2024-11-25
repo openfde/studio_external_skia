@@ -26,6 +26,15 @@
 
 class SkPngChunkReader;
 
+static inline SkImageInfo adjust_info(SkCodec* codec) {
+    // Do not allow modification of KTX image info.
+    if (codec->getEncodedFormat() == SkEncodedImageFormat::kKTX) {
+        return reinterpret_cast<SkKtxCodec*>(codec)->getInfo();
+    }
+
+    return codec->getInfo();
+}
+
 static bool is_valid_sample_size(int sampleSize) {
     // FIXME: As Leon has mentioned elsewhere, surely there is also a maximum sampleSize?
     return sampleSize > 0;
@@ -197,7 +206,7 @@ static sk_sp<SkColorSpace> cicp_get_sk_color_space(uint8_t color_primaries,
 }
 
 SkAndroidCodec::SkAndroidCodec(SkCodec* codec)
-    : fInfo(codec->getInfo())
+    : fInfo(adjust_info(codec))
     , fCodec(codec)
 {}
 
