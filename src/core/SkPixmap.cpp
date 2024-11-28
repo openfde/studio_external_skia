@@ -101,6 +101,7 @@ float SkPixmap::getAlphaf(int x, int y) const {
 
     switch (this->colorType()) {
         case kUnknown_SkColorType:
+        default:
             return 0;
         case kGray_8_SkColorType:
         case kR8G8_unorm_SkColorType:
@@ -377,6 +378,7 @@ SkColor SkPixmap::getColor(int x, int y) const {
             return Sk4f_toL32(swizzle_rb(p4));
         }
         case kUnknown_SkColorType:
+        default:
             break;
     }
     SkDEBUGFAIL("");
@@ -567,6 +569,7 @@ SkColor4f SkPixmap::getColor4f(int x, int y) const {
             }
             return SkColor4f{p4[0], p4[1], p4[2], p4[3]};
         }
+        default:
         case kUnknown_SkColorType:
             break;
     }
@@ -733,6 +736,7 @@ bool SkPixmap::computeIsOpaque() const {
             return true;
         }
         case kUnknown_SkColorType:
+        default:
             SkDEBUGFAIL("");
             break;
     }

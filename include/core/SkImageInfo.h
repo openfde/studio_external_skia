@@ -504,9 +504,7 @@ public:
 
         @return  width() times bytesPerPixel() as unsigned 64-bit integer
     */
-    uint64_t minRowBytes64() const {
-        return (uint64_t)sk_64_mul(this->width(), this->bytesPerPixel());
-    }
+    uint64_t minRowBytes64() const;
 
     /** Returns minimum bytes per row, computed from pixel width() and SkColorType, which
         specifies bytesPerPixel(). SkBitmap maximum value for row bytes must fit

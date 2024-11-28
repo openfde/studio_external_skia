@@ -65,6 +65,34 @@ static constexpr uint32_t GrGLFormatChannels(GrGLFormat format) {
         case GrGLFormat::kRGBA16:                return kRGBA_SkColorChannelFlags;
         case GrGLFormat::kRG16F:                 return kRG_SkColorChannelFlags;
         case GrGLFormat::kLUMINANCE16F:          return kGray_SkColorChannelFlag;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x4: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x5: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x5: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x6: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x5: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x6: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x8: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x5: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x6: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x8: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x10: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x10: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x12: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_4x4: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x4: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x5: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x5: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x6: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x5: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x6: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x8: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x5: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x6: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x8: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x10: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x10: return kRGBA_SkColorChannelFlags;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x12: return kRGBA_SkColorChannelFlags;
         case GrGLFormat::kSTENCIL_INDEX8:        return 0;
         case GrGLFormat::kSTENCIL_INDEX16:       return 0;
         case GrGLFormat::kDEPTH24_STENCIL8:      return 0;
@@ -127,6 +155,36 @@ static constexpr GrColorFormatDesc GrGLFormatDesc(GrGLFormat format) {
         case GrGLFormat::kSTENCIL_INDEX8:   return GrColorFormatDesc::MakeInvalid();
         case GrGLFormat::kSTENCIL_INDEX16:  return GrColorFormatDesc::MakeInvalid();
         case GrGLFormat::kDEPTH24_STENCIL8: return GrColorFormatDesc::MakeInvalid();
+
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x4:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x8:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x8:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x10:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x10:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x12:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_4x4:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x4:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x8:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x8:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x10:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x10:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x12:
+            return GrColorFormatDesc::MakeInvalid();
     }
     SkUNREACHABLE;
 }
@@ -435,6 +493,34 @@ static constexpr GrGLFormat GrGLFormatFromGLEnum(GrGLenum glFormat) {
         case GR_GL_STENCIL_INDEX8:       return GrGLFormat::kSTENCIL_INDEX8;
         case GR_GL_STENCIL_INDEX16:      return GrGLFormat::kSTENCIL_INDEX16;
         case GR_GL_DEPTH24_STENCIL8:     return GrGLFormat::kDEPTH24_STENCIL8;
+        case GR_GL_COMPRESSED_RGBA_ASTC_4x4: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4;
+        case GR_GL_COMPRESSED_RGBA_ASTC_5x4: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x4;
+        case GR_GL_COMPRESSED_RGBA_ASTC_5x5: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x5;
+        case GR_GL_COMPRESSED_RGBA_ASTC_6x5: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x5;
+        case GR_GL_COMPRESSED_RGBA_ASTC_6x6: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x6;
+        case GR_GL_COMPRESSED_RGBA_ASTC_8x5: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x5;
+        case GR_GL_COMPRESSED_RGBA_ASTC_8x6: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x6;
+        case GR_GL_COMPRESSED_RGBA_ASTC_8x8: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x8;
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x5: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x5;
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x6: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x6;
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x8: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x8;
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x10: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x10;
+        case GR_GL_COMPRESSED_RGBA_ASTC_12x10: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x10;
+        case GR_GL_COMPRESSED_RGBA_ASTC_12x12: return GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x12;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_4x4;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_5x4: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x4;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_5x5: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x5;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_6x5: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x5;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_6x6: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x6;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x5: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x5;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x6: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x6;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x8: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x8;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x5: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x5;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x6: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x6;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x8: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x8;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x10: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x10;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_12x10: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x10;
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_12x12: return GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x12;
 
 
         default:                         return GrGLFormat::kUnknown;
@@ -471,6 +557,34 @@ static constexpr GrGLenum GrGLFormatToEnum(GrGLFormat format) {
         case GrGLFormat::kSTENCIL_INDEX8:       return GR_GL_STENCIL_INDEX8;
         case GrGLFormat::kSTENCIL_INDEX16:      return GR_GL_STENCIL_INDEX16;
         case GrGLFormat::kDEPTH24_STENCIL8:     return GR_GL_DEPTH24_STENCIL8;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4: return GR_GL_COMPRESSED_RGBA_ASTC_4x4;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x4: return GR_GL_COMPRESSED_RGBA_ASTC_5x4;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x5: return GR_GL_COMPRESSED_RGBA_ASTC_5x5;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x5: return GR_GL_COMPRESSED_RGBA_ASTC_6x5;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x6: return GR_GL_COMPRESSED_RGBA_ASTC_6x6;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x5: return GR_GL_COMPRESSED_RGBA_ASTC_8x5;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x6: return GR_GL_COMPRESSED_RGBA_ASTC_8x6;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x8: return GR_GL_COMPRESSED_RGBA_ASTC_8x8;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x5: return GR_GL_COMPRESSED_RGBA_ASTC_10x5;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x6: return GR_GL_COMPRESSED_RGBA_ASTC_10x6;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x8: return GR_GL_COMPRESSED_RGBA_ASTC_10x8;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x10: return GR_GL_COMPRESSED_RGBA_ASTC_10x10;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x10: return GR_GL_COMPRESSED_RGBA_ASTC_12x10;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x12: return GR_GL_COMPRESSED_RGBA_ASTC_12x12;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_4x4: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x4: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_5x4;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x5: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_5x5;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x5: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_6x5;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x6: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_6x6;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x5: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x5;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x6: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x6;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x8: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x8;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x5: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x5;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x6: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x6;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x8: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x8;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x10: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x10;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x10: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_12x10;
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x12: return GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_12x12;
         case GrGLFormat::kUnknown:              return 0;
     }
     SkUNREACHABLE;
@@ -506,6 +620,35 @@ static constexpr size_t GrGLFormatBytesPerBlock(GrGLFormat format) {
         case GrGLFormat::kSTENCIL_INDEX8:       return 1;
         case GrGLFormat::kSTENCIL_INDEX16:      return 2;
         case GrGLFormat::kDEPTH24_STENCIL8:     return 4;
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x4:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x8:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x8:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x10:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x10:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x12:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_4x4:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x4:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x8:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x8:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x10:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x10:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x12:
+            return 16;
         case GrGLFormat::kUnknown:              return 0;
     }
     SkUNREACHABLE;
@@ -543,6 +686,34 @@ static constexpr int GrGLFormatStencilBits(GrGLFormat format) {
         case GrGLFormat::kRG16:
         case GrGLFormat::kRGBA16:
         case GrGLFormat::kRG16F:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x4:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x8:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x8:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x10:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x10:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x12:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_4x4:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x4:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x8:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x8:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x10:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x10:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x12:
         case GrGLFormat::kUnknown:
             return 0;
     }
@@ -579,6 +750,34 @@ static constexpr bool GrGLFormatIsPackedDepthStencil(GrGLFormat format) {
         case GrGLFormat::kRG16F:
         case GrGLFormat::kSTENCIL_INDEX8:
         case GrGLFormat::kSTENCIL_INDEX16:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x4:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x8:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x8:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x10:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x10:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x12:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_4x4:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x4:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x8:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x8:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x10:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x10:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x12:
         case GrGLFormat::kUnknown:
             return false;
     }
@@ -587,6 +786,20 @@ static constexpr bool GrGLFormatIsPackedDepthStencil(GrGLFormat format) {
 
 static constexpr bool GrGLFormatIsSRGB(GrGLFormat format) {
     switch (format) {
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_4x4:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x4:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x5:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x5:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x6:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x5:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x6:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x8:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x5:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x6:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x8:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x10:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x10:
+    case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x12:
     case GrGLFormat::kSRGB8_ALPHA8:
         return true;
     case GrGLFormat::kCOMPRESSED_ETC1_RGB8:
@@ -615,6 +828,20 @@ static constexpr bool GrGLFormatIsSRGB(GrGLFormat format) {
     case GrGLFormat::kSTENCIL_INDEX8:
     case GrGLFormat::kSTENCIL_INDEX16:
     case GrGLFormat::kDEPTH24_STENCIL8:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x4:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x5:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x5:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x6:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x5:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x6:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x8:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x5:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x6:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x8:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x10:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x10:
+    case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x12:
     case GrGLFormat::kUnknown:
         return false;
     }
@@ -651,7 +878,34 @@ static constexpr const char* GrGLFormatToStr(GrGLenum glFormat) {
         case GR_GL_STENCIL_INDEX8:       return "STENCIL_INDEX8";
         case GR_GL_STENCIL_INDEX16:      return "STENCIL_INDEX16";
         case GR_GL_DEPTH24_STENCIL8:     return "DEPTH24_STENCIL8";
-
+        case GR_GL_COMPRESSED_RGBA_ASTC_4x4: return "RGBA_ASTC_4x4";
+        case GR_GL_COMPRESSED_RGBA_ASTC_5x4: return "RGBA_ASTC_5x4";
+        case GR_GL_COMPRESSED_RGBA_ASTC_5x5: return "RGBA_ASTC_5x5";
+        case GR_GL_COMPRESSED_RGBA_ASTC_6x5: return "RGBA_ASTC_6x5";
+        case GR_GL_COMPRESSED_RGBA_ASTC_6x6: return "RGBA_ASTC_6x6";
+        case GR_GL_COMPRESSED_RGBA_ASTC_8x5: return "RGBA_ASTC_8x5";
+        case GR_GL_COMPRESSED_RGBA_ASTC_8x6: return "RGBA_ASTC_8x6";
+        case GR_GL_COMPRESSED_RGBA_ASTC_8x8: return "RGBA_ASTC_8x8";
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x5: return "RGBA_ASTC_10x5";
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x6: return "RGBA_ASTC_10x6";
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x8: return "RGBA_ASTC_10x8";
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x10: return "RGBA_ASTC_10x10";
+        case GR_GL_COMPRESSED_RGBA_ASTC_12x10: return "RGBA_ASTC_12x10";
+        case GR_GL_COMPRESSED_RGBA_ASTC_12x12: return "RGBA_ASTC_12x12";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4: return "SRGB8_ALPHA8_ASTC_4x4";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_5x4: return "SRGB8_ALPHA8_ASTC_5x4";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_5x5: return "SRGB8_ALPHA8_ASTC_5x5";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_6x5: return "SRGB8_ALPHA8_ASTC_6x5";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_6x6: return "SRGB8_ALPHA8_ASTC_6x6";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x5: return "SRGB8_ALPHA8_ASTC_8x5";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x6: return "SRGB8_ALPHA8_ASTC_8x6";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x8: return "SRGB8_ALPHA8_ASTC_8x8";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x5: return "SRGB8_ALPHA8_ASTC_10x5";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x6: return "SRGB8_ALPHA8_ASTC_10x6";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x8: return "SRGB8_ALPHA8_ASTC_10x8";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x10: return "SRGB8_ALPHA8_ASTC_10x10";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_12x10: return "SRGB8_ALPHA8_ASTC_12x10";
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_12x12: return "SRGB8_ALPHA8_ASTC_12x12";
         default:                         return "Unknown";
     }
 }

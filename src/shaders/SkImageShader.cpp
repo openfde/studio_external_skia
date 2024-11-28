@@ -668,7 +668,9 @@ bool SkImageShader::appendStages(const SkStageRec& rec, const SkShaders::MatrixR
                 p->appendTransferFunction(*skcms_sRGB_TransferFunction());
                 break;
 
-            case kUnknown_SkColorType: SkASSERT(false);
+            case kUnknown_SkColorType:
+            default:
+                SkASSERT(false);
         }
         if (level->decalCtx) {
             p->append(SkRasterPipelineOp::check_decal_mask, level->decalCtx);

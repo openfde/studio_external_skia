@@ -3080,6 +3080,72 @@ void GrGLCaps::initFormatTable(const GrGLContextInfo& ctxInfo, const GrGLInterfa
 
         // There are no support GrColorTypes for this format
     }
+    // Format: ASTC
+    {
+        /*if (GR_IS_GR_GL(standard) &&
+            (version >= GR_GL_VER(3, 2) || ctxInfo.hasExtension("GL_KHR_texture_compression_astc_ldr"))) */{
+            static_assert((int)GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x12 - (int)GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4 == 13);
+            static_assert((int)GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x12 - (int)GrGLFormat::kCOMPRESSED_SRGBA_ASTC_4x4 == 13);
+
+        for (int i = 0; i < 14; i++) {
+            {
+                FormatInfo& info = this->getFormatInfo((GrGLFormat)((int)GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4 + i));
+                info.fInternalFormatForTexImageOrStorage = GR_GL_COMPRESSED_RGBA_ASTC_4x4 + i;
+                info.fFormatType = FormatType::kNormalizedFixedPoint;
+                info.fFlags = FormatInfo::kTexturable_Flag;
+                info.fDefaultExternalFormat = GR_GL_COMPRESSED_RGBA_ASTC_4x4 + i;
+                info.fDefaultExternalType = GR_GL_UNSIGNED_BYTE;
+                info.fDefaultColorType = GrColorType::kRGBA_8888;
+
+                info.fColorTypeInfoCount = 1;
+                info.fColorTypeInfos = std::make_unique<ColorTypeInfo[]>(info.fColorTypeInfoCount);
+                {
+                    auto& ctInfo = info.fColorTypeInfos[0];
+                    ctInfo.fColorType = (GrColorType)((int)GrColorType::kRGBA_ASTC_4x4 + i);
+                    ctInfo.fFlags = ColorTypeInfo::kUploadData_Flag | ColorTypeInfo::kRenderable_Flag;
+                    this->setColorTypeFormat(ctInfo.fColorType, (GrGLFormat)((int)GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4 + i));
+
+                    // External IO ColorTypes:
+                    ctInfo.fExternalIOFormatCount = 1;
+                    ctInfo.fExternalIOFormats = std::make_unique<ColorTypeInfo::ExternalIOFormats[]>(ctInfo.fExternalIOFormatCount);
+                    auto& ioFormat = ctInfo.fExternalIOFormats[0];
+                    ioFormat.fColorType = GrColorType::kRGBA_8888;
+                    ioFormat.fExternalType = GR_GL_UNSIGNED_BYTE;
+                    ioFormat.fExternalTexImageFormat = GR_GL_COMPRESSED_RGBA_ASTC_4x4 + i;
+                    ioFormat.fExternalReadFormat = GR_GL_RGBA;
+                }
+            }
+
+            {
+                FormatInfo& info = this->getFormatInfo((GrGLFormat)((int)GrGLFormat::kCOMPRESSED_SRGBA_ASTC_4x4 + i));
+                info.fInternalFormatForTexImageOrStorage = GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4 + i;
+                info.fFormatType = FormatType::kNormalizedFixedPoint;
+                info.fFlags = FormatInfo::kTexturable_Flag;
+                info.fDefaultExternalFormat = GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4 + i;
+                info.fDefaultExternalType = GR_GL_UNSIGNED_BYTE;
+                info.fDefaultColorType = GrColorType::kRGBA_8888;
+
+                info.fColorTypeInfoCount = 1;
+                info.fColorTypeInfos = std::make_unique<ColorTypeInfo[]>(info.fColorTypeInfoCount);
+                {
+                    auto& ctInfo = info.fColorTypeInfos[0];
+                    ctInfo.fColorType = (GrColorType)((int)GrColorType::kRGBA_ASTC_4x4 + i);
+                    ctInfo.fFlags = ColorTypeInfo::kUploadData_Flag | ColorTypeInfo::kRenderable_Flag;
+                    this->setColorTypeFormat(ctInfo.fColorType, (GrGLFormat)((int)GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4 + i));
+
+                    // External IO ColorTypes:
+                    ctInfo.fExternalIOFormatCount = 1;
+                    ctInfo.fExternalIOFormats = std::make_unique<ColorTypeInfo::ExternalIOFormats[]>(ctInfo.fExternalIOFormatCount);
+                    auto& ioFormat = ctInfo.fExternalIOFormats[0];
+                    ioFormat.fColorType = GrColorType::kRGBA_8888_SRGB;
+                    ioFormat.fExternalType = GR_GL_UNSIGNED_BYTE;
+                    ioFormat.fExternalTexImageFormat = GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4 + i;
+                    ioFormat.fExternalReadFormat = GR_GL_RGBA;
+                }
+            }
+        }
+        }
+    }
 
     // Format: COMPRESSED_ETC1_RGB8
     {

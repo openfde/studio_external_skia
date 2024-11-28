@@ -254,6 +254,20 @@ SkBlitter* SkRasterPipelineBlitter::Create(const SkPixmap& dst,
                 blitter->fDitherRate = 1 / 1023.0f;
                 break;
 
+            case kRGBA_ASTC_4x4_SkColorType:
+            case kRGBA_ASTC_5x4_SkColorType:
+            case kRGBA_ASTC_5x5_SkColorType:
+            case kRGBA_ASTC_6x5_SkColorType:
+            case kRGBA_ASTC_6x6_SkColorType:
+            case kRGBA_ASTC_8x5_SkColorType:
+            case kRGBA_ASTC_8x6_SkColorType:
+            case kRGBA_ASTC_8x8_SkColorType:
+            case kRGBA_ASTC_10x5_SkColorType:
+            case kRGBA_ASTC_10x6_SkColorType:
+            case kRGBA_ASTC_10x8_SkColorType:
+            case kRGBA_ASTC_10x10_SkColorType:
+            case kRGBA_ASTC_12x10_SkColorType:
+            case kRGBA_ASTC_12x12_SkColorType:
             case kUnknown_SkColorType:
             case kAlpha_8_SkColorType:
             case kBGR_101010x_XR_SkColorType:

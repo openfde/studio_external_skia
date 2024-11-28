@@ -581,7 +581,23 @@ enum class GrColorType {
     kBGRA_4444,
     kARGB_4444,
 
-    kLast = kARGB_4444
+
+    kRGBA_ASTC_4x4,
+    kRGBA_ASTC_5x4,
+    kRGBA_ASTC_5x5,
+    kRGBA_ASTC_6x5,
+    kRGBA_ASTC_6x6,
+    kRGBA_ASTC_8x5,
+    kRGBA_ASTC_8x6,
+    kRGBA_ASTC_8x8,
+    kRGBA_ASTC_10x5,
+    kRGBA_ASTC_10x6,
+    kRGBA_ASTC_10x8,
+    kRGBA_ASTC_10x10,
+    kRGBA_ASTC_12x10,
+    kRGBA_ASTC_12x12,
+
+    kLast = kRGBA_ASTC_12x12
 };
 
 static const int kGrColorTypeCnt = static_cast<int>(GrColorType::kLast) + 1;
@@ -622,6 +638,20 @@ static constexpr SkColorType GrColorTypeToSkColorType(GrColorType ct) {
         case GrColorType::kGray_F16:         return kUnknown_SkColorType;
         case GrColorType::kARGB_4444:        return kUnknown_SkColorType;
         case GrColorType::kBGRA_4444:        return kUnknown_SkColorType;
+        case GrColorType::kRGBA_ASTC_4x4:    return kRGBA_ASTC_4x4_SkColorType;
+        case GrColorType::kRGBA_ASTC_5x4:    return kRGBA_ASTC_5x4_SkColorType;
+        case GrColorType::kRGBA_ASTC_5x5:    return kRGBA_ASTC_5x5_SkColorType;
+        case GrColorType::kRGBA_ASTC_6x5:    return kRGBA_ASTC_6x5_SkColorType;
+        case GrColorType::kRGBA_ASTC_6x6:    return kRGBA_ASTC_6x6_SkColorType;
+        case GrColorType::kRGBA_ASTC_8x5:    return kRGBA_ASTC_8x5_SkColorType;
+        case GrColorType::kRGBA_ASTC_8x6:    return kRGBA_ASTC_8x6_SkColorType;
+        case GrColorType::kRGBA_ASTC_8x8:    return kRGBA_ASTC_8x8_SkColorType;
+        case GrColorType::kRGBA_ASTC_10x5:   return kRGBA_ASTC_10x5_SkColorType;
+        case GrColorType::kRGBA_ASTC_10x6:   return kRGBA_ASTC_10x6_SkColorType;
+        case GrColorType::kRGBA_ASTC_10x8:   return kRGBA_ASTC_10x8_SkColorType;
+        case GrColorType::kRGBA_ASTC_10x10:  return kRGBA_ASTC_10x10_SkColorType;
+        case GrColorType::kRGBA_ASTC_12x10:  return kRGBA_ASTC_12x10_SkColorType;
+        case GrColorType::kRGBA_ASTC_12x12:  return kRGBA_ASTC_12x12_SkColorType;
     }
     SkUNREACHABLE;
 }
@@ -654,6 +684,20 @@ static constexpr GrColorType SkColorTypeToGrColorType(SkColorType ct) {
         case kR16G16_float_SkColorType:       return GrColorType::kRG_F16;
         case kR16G16B16A16_unorm_SkColorType: return GrColorType::kRGBA_16161616;
         case kR8_unorm_SkColorType:           return GrColorType::kR_8;
+        case kRGBA_ASTC_4x4_SkColorType:      return GrColorType::kRGBA_ASTC_4x4;
+        case kRGBA_ASTC_5x4_SkColorType:      return GrColorType::kRGBA_ASTC_5x4;
+        case kRGBA_ASTC_5x5_SkColorType:      return GrColorType::kRGBA_ASTC_5x5;
+        case kRGBA_ASTC_6x5_SkColorType:      return GrColorType::kRGBA_ASTC_6x5;
+        case kRGBA_ASTC_6x6_SkColorType:      return GrColorType::kRGBA_ASTC_6x6;
+        case kRGBA_ASTC_8x5_SkColorType:      return GrColorType::kRGBA_ASTC_8x5;
+        case kRGBA_ASTC_8x6_SkColorType:      return GrColorType::kRGBA_ASTC_8x6;
+        case kRGBA_ASTC_8x8_SkColorType:      return GrColorType::kRGBA_ASTC_8x8;
+        case kRGBA_ASTC_10x5_SkColorType:     return GrColorType::kRGBA_ASTC_10x5;
+        case kRGBA_ASTC_10x6_SkColorType:     return GrColorType::kRGBA_ASTC_10x6;
+        case kRGBA_ASTC_10x8_SkColorType:     return GrColorType::kRGBA_ASTC_10x8;
+        case kRGBA_ASTC_10x10_SkColorType:    return GrColorType::kRGBA_ASTC_10x10;
+        case kRGBA_ASTC_12x10_SkColorType:    return GrColorType::kRGBA_ASTC_12x10;
+        case kRGBA_ASTC_12x12_SkColorType:    return GrColorType::kRGBA_ASTC_12x12;
     }
     SkUNREACHABLE;
 }
@@ -694,6 +738,20 @@ static constexpr uint32_t GrColorTypeChannelFlags(GrColorType ct) {
         case GrColorType::kGray_F16:         return kGray_SkColorChannelFlag;
         case GrColorType::kARGB_4444:        return kRGBA_SkColorChannelFlags;
         case GrColorType::kBGRA_4444:        return kRGBA_SkColorChannelFlags;
+        case GrColorType::kRGBA_ASTC_4x4:    return kRGBA_ASTC_4x4_SkColorType;
+        case GrColorType::kRGBA_ASTC_5x4:    return kRGBA_ASTC_5x4_SkColorType;
+        case GrColorType::kRGBA_ASTC_5x5:    return kRGBA_ASTC_5x5_SkColorType;
+        case GrColorType::kRGBA_ASTC_6x5:    return kRGBA_ASTC_6x5_SkColorType;
+        case GrColorType::kRGBA_ASTC_6x6:    return kRGBA_ASTC_6x6_SkColorType;
+        case GrColorType::kRGBA_ASTC_8x5:    return kRGBA_ASTC_8x5_SkColorType;
+        case GrColorType::kRGBA_ASTC_8x6:    return kRGBA_ASTC_8x6_SkColorType;
+        case GrColorType::kRGBA_ASTC_8x8:    return kRGBA_ASTC_8x8_SkColorType;
+        case GrColorType::kRGBA_ASTC_10x5:   return kRGBA_ASTC_10x5_SkColorType;
+        case GrColorType::kRGBA_ASTC_10x6:   return kRGBA_ASTC_10x6_SkColorType;
+        case GrColorType::kRGBA_ASTC_10x8:   return kRGBA_ASTC_10x8_SkColorType;
+        case GrColorType::kRGBA_ASTC_10x10:  return kRGBA_ASTC_10x10_SkColorType;
+        case GrColorType::kRGBA_ASTC_12x10:  return kRGBA_ASTC_12x10_SkColorType;
+        case GrColorType::kRGBA_ASTC_12x12:  return kRGBA_ASTC_12x12_SkColorType;
     }
     SkUNREACHABLE;
 }
@@ -861,6 +919,21 @@ static constexpr GrColorFormatDesc GrGetColorTypeDesc(GrColorType ct) {
             return GrColorFormatDesc::MakeRGBA(4, GrColorTypeEncoding::kUnorm);
         case GrColorType::kBGRA_4444:
             return GrColorFormatDesc::MakeRGBA(4, GrColorTypeEncoding::kUnorm);
+        case GrColorType::kRGBA_ASTC_4x4:
+        case GrColorType::kRGBA_ASTC_5x4:
+        case GrColorType::kRGBA_ASTC_5x5:
+        case GrColorType::kRGBA_ASTC_6x5:
+        case GrColorType::kRGBA_ASTC_6x6:
+        case GrColorType::kRGBA_ASTC_8x5:
+        case GrColorType::kRGBA_ASTC_8x6:
+        case GrColorType::kRGBA_ASTC_8x8:
+        case GrColorType::kRGBA_ASTC_10x5:
+        case GrColorType::kRGBA_ASTC_10x6:
+        case GrColorType::kRGBA_ASTC_10x8:
+        case GrColorType::kRGBA_ASTC_10x10:
+        case GrColorType::kRGBA_ASTC_12x10:
+        case GrColorType::kRGBA_ASTC_12x12:
+            return GrColorFormatDesc::MakeRGBA(4, GrColorTypeEncoding::kUnorm);
     }
     SkUNREACHABLE;
 }
@@ -929,6 +1002,22 @@ static constexpr size_t GrColorTypeBytesPerPixel(GrColorType ct) {
         case GrColorType::kGray_F16:         return 2;
         case GrColorType::kARGB_4444:        return 2;
         case GrColorType::kBGRA_4444:        return 2;
+        case GrColorType::kRGBA_ASTC_4x4:
+        case GrColorType::kRGBA_ASTC_5x4:
+        case GrColorType::kRGBA_ASTC_5x5:
+        case GrColorType::kRGBA_ASTC_6x5:
+        case GrColorType::kRGBA_ASTC_6x6:
+        case GrColorType::kRGBA_ASTC_8x5:
+        case GrColorType::kRGBA_ASTC_8x6:
+        case GrColorType::kRGBA_ASTC_8x8:
+        case GrColorType::kRGBA_ASTC_10x5:
+        case GrColorType::kRGBA_ASTC_10x6:
+        case GrColorType::kRGBA_ASTC_10x8:
+        case GrColorType::kRGBA_ASTC_10x10:
+        case GrColorType::kRGBA_ASTC_12x10:
+        case GrColorType::kRGBA_ASTC_12x12:
+            return 0;
+
     }
     SkUNREACHABLE;
 }
@@ -957,6 +1046,20 @@ static constexpr const char* GrBackendApiToStr(GrBackendApi api) {
 
 static constexpr const char* GrColorTypeToStr(GrColorType ct) {
     switch (ct) {
+                case GrColorType::kRGBA_ASTC_4x4:
+        case GrColorType::kRGBA_ASTC_5x4:
+        case GrColorType::kRGBA_ASTC_5x5:
+        case GrColorType::kRGBA_ASTC_6x5:
+        case GrColorType::kRGBA_ASTC_6x6:
+        case GrColorType::kRGBA_ASTC_8x5:
+        case GrColorType::kRGBA_ASTC_8x6:
+        case GrColorType::kRGBA_ASTC_8x8:
+        case GrColorType::kRGBA_ASTC_10x5:
+        case GrColorType::kRGBA_ASTC_10x6:
+        case GrColorType::kRGBA_ASTC_10x8:
+        case GrColorType::kRGBA_ASTC_10x10:
+        case GrColorType::kRGBA_ASTC_12x10:
+        case GrColorType::kRGBA_ASTC_12x12:
         case GrColorType::kUnknown:          return "kUnknown";
         case GrColorType::kAlpha_8:          return "kAlpha_8";
         case GrColorType::kBGR_565:          return "kBGR_565";

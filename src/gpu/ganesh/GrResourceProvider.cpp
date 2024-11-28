@@ -104,6 +104,15 @@ sk_sp<GrTexture> GrResourceProvider::createTexture(SkISize dimensions,
         }
         return this->writePixels(std::move(scratch), colorType, dimensions, texels, numMipLevels);
     }
+
+    if((colorType >= GrColorType::kRGBA_ASTC_4x4) && (colorType <= GrColorType::kRGBA_ASTC_12x12)) {
+        /* The normal code-flow would call prepareLevels, and that would allocate new mipmaps and
+        attempt to copy/decompress the mipmaps. We don't want to do this for ASTC */
+        return fGpu->createTexture(dimensions, format, textureType, renderable, renderTargetSampleCnt, budgeted,
+                                isProtected, colorType, GrColorType::kRGBA_8888, texels,
+                                numMipLevels, label);
+    }
+
     AutoSTArray<14, GrMipLevel> tmpTexels;
     AutoSTArray<14, std::unique_ptr<char[]>> tmpDatas;
     GrColorType tempColorType = GrColorType::kUnknown;
@@ -914,6 +923,14 @@ sk_sp<GrTexture> GrResourceProvider::writePixels(sk_sp<GrTexture> texture,
     SkASSERT(texture);
     SkASSERT(colorType != GrColorType::kUnknown);
     SkASSERT(mipLevelCount && texels && texels[0].fPixels);
+
+    if((colorType >= GrColorType::kRGBA_ASTC_4x4) && (colorType <= GrColorType::kRGBA_ASTC_12x12)) {
+        /* The normal code-flow would call prepareLevels, and that would allocate new mipmaps and
+        attempt to copy/decompress the mipmaps. We don't want to do this for ASTC */
+        SkAssertResult(fGpu->writePixels(texture.get(), SkIRect::MakeSize(baseSize),
+                                    colorType, GrColorType::kRGBA_8888, texels, mipLevelCount));
+        return texture;
+    }
 
     AutoSTArray<14, GrMipLevel> tmpTexels;
     AutoSTArray<14, std::unique_ptr<char[]>> tmpDatas;
