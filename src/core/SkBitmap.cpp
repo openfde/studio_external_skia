@@ -169,7 +169,7 @@ SkIPoint SkBitmap::pixelRefOrigin() const {
     const char* addr = (const char*)fPixmap.addr();
     const char* pix = (const char*)(fPixelRef ? fPixelRef->pixels() : nullptr);
     size_t rb = this->rowBytes();
-    if (!pix || 0 == rb) {
+    if (!pix || 0 == rb || SkColorTypeIsCompressedFormat(this->colorType())) {
         return {0, 0};
     }
     SkASSERT(this->bytesPerPixel() > 0);
@@ -191,12 +191,12 @@ void SkBitmap::setPixelRef(sk_sp<SkPixelRef> pr, int dx, int dy) {
     fPixelRef = kUnknown_SkColorType != this->colorType() ? std::move(pr) : nullptr;
     void* p = nullptr;
     size_t rowBytes = this->rowBytes();
-    // ignore dx,dy if there is no pixelref
+    // ignore dx,dy if there is no pixelref or if the format is compressed
     if (fPixelRef) {
         rowBytes = fPixelRef->rowBytes();
         // TODO(reed):  Enforce that PixelRefs must have non-null pixels.
         p = fPixelRef->pixels();
-        if (p) {
+        if (p && !SkColorTypeIsCompressedFormat(this->colorType())) {
             p = (char*)p + dy * rowBytes + dx * this->bytesPerPixel();
         }
     }

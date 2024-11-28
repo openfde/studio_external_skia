@@ -815,6 +815,34 @@ bool GrGLFormatIsCompressed(GrGLFormat format) {
         case GrGLFormat::kCOMPRESSED_RGB8_ETC2:
         case GrGLFormat::kCOMPRESSED_RGB8_BC1:
         case GrGLFormat::kCOMPRESSED_RGBA8_BC1:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_4x4:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x4:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_5x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_6x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_8x8:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x5:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x6:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x8:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_10x10:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x10:
+        case GrGLFormat::kCOMPRESSED_RGBA_ASTC_12x12:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_4x4:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x4:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_5x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_6x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_8x8:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x5:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x6:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x8:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_10x10:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x10:
+        case GrGLFormat::kCOMPRESSED_SRGBA_ASTC_12x12:
             return true;
 
         case GrGLFormat::kRGBA8:

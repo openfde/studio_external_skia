@@ -41,6 +41,21 @@ int SkColorTypeBytesPerPixel(SkColorType ct) {
         case kR16G16B16A16_unorm_SkColorType: return 8;
         case kSRGBA_8888_SkColorType:         return 4;
         case kR8_unorm_SkColorType:           return 1;
+        case kRGBA_ASTC_4x4_SkColorType:
+        case kRGBA_ASTC_5x4_SkColorType:
+        case kRGBA_ASTC_5x5_SkColorType:
+        case kRGBA_ASTC_6x5_SkColorType:
+        case kRGBA_ASTC_6x6_SkColorType:
+        case kRGBA_ASTC_8x5_SkColorType:
+        case kRGBA_ASTC_8x6_SkColorType:
+        case kRGBA_ASTC_8x8_SkColorType:
+        case kRGBA_ASTC_10x5_SkColorType:
+        case kRGBA_ASTC_10x6_SkColorType:
+        case kRGBA_ASTC_10x8_SkColorType:
+        case kRGBA_ASTC_10x10_SkColorType:
+        case kRGBA_ASTC_12x10_SkColorType:
+        case kRGBA_ASTC_12x12_SkColorType:
+            return 1;
     }
     SkUNREACHABLE;
 }
@@ -93,6 +108,10 @@ bool SkColorInfo::gammaCloseToSRGB() const {
 
 int SkColorInfo::shiftPerPixel() const { return SkColorTypeShiftPerPixel(fColorType); }
 
+uint64_t SkImageInfo::minRowBytes64() const {
+    return static_cast<uint64_t>(SkColorTypeMinRowBytes(this->fColorInfo.colorType(), this->width()));
+}
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 size_t SkImageInfo::computeOffset(int x, int y, size_t rowBytes) const {
@@ -102,8 +121,44 @@ size_t SkImageInfo::computeOffset(int x, int y, size_t rowBytes) const {
 }
 
 size_t SkImageInfo::computeByteSize(size_t rowBytes) const {
-    if (0 == this->height()) {
+    const int width = this->width();
+    const int height = this->height();
+    if (0 == height) {
         return 0;
+    }
+
+    // Block-based compression color types have awkward sizes that must be calculated separately.
+    switch (this->colorType()) {
+        case kRGBA_ASTC_4x4_SkColorType:
+            return ((width + 3) / 4) * ((height + 3) / 4) * 16;
+        case kRGBA_ASTC_5x4_SkColorType:
+            return ((width + 4) / 5) * ((height + 3) / 4) * 16;
+        case kRGBA_ASTC_5x5_SkColorType:
+            return ((width + 4) / 5) * ((height + 4) / 5) * 16;
+        case kRGBA_ASTC_6x5_SkColorType:
+            return ((width + 5) / 6) * ((height + 4) / 5) * 16;
+        case kRGBA_ASTC_6x6_SkColorType:
+            return ((width + 5) / 6) * ((height + 5) / 6) * 16;
+        case kRGBA_ASTC_8x5_SkColorType:
+            return ((width + 7) / 8) * ((height + 4) / 5) * 16;
+        case kRGBA_ASTC_8x6_SkColorType:
+            return ((width + 7) / 8) * ((height + 5) / 6) * 16;
+        case kRGBA_ASTC_8x8_SkColorType:
+            return ((width + 7) / 8) * ((height + 7) / 8) * 16;
+        case kRGBA_ASTC_10x5_SkColorType:
+            return ((width + 9) / 10) * ((height + 4) / 5) * 16;
+        case kRGBA_ASTC_10x6_SkColorType:
+            return ((width + 9) / 10) * ((height + 5) / 6) * 16;
+        case kRGBA_ASTC_10x8_SkColorType:
+            return ((width + 9) / 10) * ((height + 7) / 8) * 16;
+        case kRGBA_ASTC_10x10_SkColorType:
+            return ((width + 9) / 10) * ((height + 9) / 10) * 16;
+        case kRGBA_ASTC_12x10_SkColorType:
+            return ((width + 11) / 12) * ((height + 9) / 10) * 16;
+        case kRGBA_ASTC_12x12_SkColorType:
+            return ((width + 11) / 12) * ((height + 11) / 12) * 16;
+        default:
+            break;
     }
     SkSafeMath safe;
     size_t bytes = safe.add(safe.mul(safe.addInt(this->height(), -1), rowBytes),
@@ -216,6 +271,20 @@ bool SkColorTypeValidateAlphaType(SkColorType colorType, SkAlphaType alphaType,
         case kRGBA_F32_SkColorType:
         case kBGRA_10101010_XR_SkColorType:
         case kR16G16B16A16_unorm_SkColorType:
+        case kRGBA_ASTC_4x4_SkColorType:
+        case kRGBA_ASTC_5x4_SkColorType:
+        case kRGBA_ASTC_5x5_SkColorType:
+        case kRGBA_ASTC_6x5_SkColorType:
+        case kRGBA_ASTC_6x6_SkColorType:
+        case kRGBA_ASTC_8x5_SkColorType:
+        case kRGBA_ASTC_8x6_SkColorType:
+        case kRGBA_ASTC_8x8_SkColorType:
+        case kRGBA_ASTC_10x5_SkColorType:
+        case kRGBA_ASTC_10x6_SkColorType:
+        case kRGBA_ASTC_10x8_SkColorType:
+        case kRGBA_ASTC_10x10_SkColorType:
+        case kRGBA_ASTC_12x10_SkColorType:
+        case kRGBA_ASTC_12x12_SkColorType:
             if (kUnknown_SkAlphaType == alphaType) {
                 return false;
             }

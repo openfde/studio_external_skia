@@ -1183,6 +1183,58 @@ bool GrGLGpu::uploadColorToTex(GrGLFormat textureFormat,
     return true;
 }
 
+int compute_astc_size(GrGLenum format, int width, int height)
+ {
+     switch(format) {
+        case GR_GL_COMPRESSED_RGBA_ASTC_4x4:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4:
+            return ((width + 3) / 4) * ((height + 3) / 4) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_5x4:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_5x4:
+            return ((width + 4) / 5) * ((height + 3) / 4) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_5x5:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_5x5:
+            return ((width + 4) / 5) * ((height + 4) / 5) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_6x5:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_6x5:
+            return ((width + 5) / 6) * ((height + 4) / 5) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_6x6:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_6x6:
+            return ((width + 5) / 6) * ((height + 5) / 6) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_8x5:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x5:
+            return ((width + 7) / 8) * ((height + 4) / 5) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_8x6:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x6:
+            return ((width + 7) / 8) * ((height + 5) / 6) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_8x8:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_8x8:
+            return ((width + 7) / 8) * ((height + 7) / 8) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x5:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x5:
+            return ((width + 9) / 10) * ((height + 4) / 5) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x6:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x6:
+            return ((width + 9) / 10) * ((height + 5) / 6) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x8:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x8:
+            return ((width + 9) / 10) * ((height + 7) / 8) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_10x10:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_10x10:
+            return ((width + 9) / 10) * ((height + 9) / 10) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_12x10:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_12x10:
+            return ((width + 11) / 12) * ((height + 9) / 10) * 16;
+        case GR_GL_COMPRESSED_RGBA_ASTC_12x12:
+        case GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_12x12:
+            return ((width + 11) / 12) * ((height + 11) / 12) * 16;
+         default:
+         SkASSERT(false);
+     }
+
+     return 0;
+ }
+
 void GrGLGpu::uploadTexData(SkISize texDims,
                             GrGLenum target,
                             SkIRect dstRect,
@@ -1221,8 +1273,19 @@ void GrGLGpu::uploadTexData(SkISize texDims,
             SkASSERT(rowBytes == trimRowBytes);
         }
 
-        GL_CALL(TexSubImage2D(target, level, dstRect.x(), dstRect.y(), dims.width(), dims.height(),
-                              externalFormat, externalType, texels[level].fPixels));
+        if((externalFormat>= GR_GL_COMPRESSED_RGBA_ASTC_4x4) && (externalFormat<=GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_12x12)) {
+            /* can't use CompressedTexSubImage2D before a CompressedTexImage2D was called first on the texture.
+            For now  we just assert that we are not updating a subpart of the image and just call CompressedTexImage2D */
+            SkASSERT(dstRect.x() == dstRect.y() == 0);
+            int size = compute_astc_size(externalFormat, dims.width(), dims.height());
+            GL_CALL(CompressedTexImage2D(target, level, externalFormat, dims.width(), dims.height(),
+                        0, size, texels[level].fPixels));
+        }
+        else {
+            GL_CALL(TexSubImage2D(target, level, dstRect.x(), dstRect.y(), dims.width(), dims.height(),
+                                externalFormat, externalType, texels[level].fPixels));
+        }
+
     }
     if (restoreGLRowLength) {
         SkASSERT(caps.writePixelsRowBytesSupport());
@@ -1890,6 +1953,11 @@ GrGLuint GrGLGpu::createTexture(SkISize dimensions,
     SkASSERT(format != GrGLFormat::kUnknown);
     SkASSERT(!GrGLFormatIsCompressed(format));
 
+    if((this->glCaps().getTexImageOrStorageInternalFormat(format)>= GR_GL_COMPRESSED_RGBA_ASTC_4x4) && (this->glCaps().getTexImageOrStorageInternalFormat(format)<=GR_GL_COMPRESSED_SRGB8_ALPHA8_ASTC_12x12)) {
+        GrGLTextureParameters::SamplerOverriddenState initialState;
+        return createCompressedTexture2D(dimensions, SkImage::CompressionType::kBC1_RGBA8_UNORM, format, GrMipmapped::kNo, &initialState);
+    }
+
     GrGLuint id = 0;
     GL_CALL(GenTextures(1, &id));
 
@@ -1943,8 +2011,8 @@ GrGLuint GrGLGpu::createTexture(SkISize dimensions,
                     const int currentWidth = std::max(1, dimensions.width() / twoToTheMipLevel);
                     const int currentHeight = std::max(1, dimensions.height() / twoToTheMipLevel);
                     error = GL_ALLOC_CALL(TexImage2D(target, level, internalFormat, currentWidth,
-                                                     currentHeight, 0, externalFormat, externalType,
-                                                     nullptr));
+                                                    currentHeight, 0, externalFormat, externalType,
+                                                    nullptr));
                 }
                 success = (error == GR_GL_NO_ERROR);
             }

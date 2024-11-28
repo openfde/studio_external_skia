@@ -163,7 +163,7 @@ static GrColorType choose_bmp_texture_colortype(const GrCaps* caps, const SkBitm
 }
 
 static sk_sp<GrTextureProxy> make_bmp_proxy(GrProxyProvider* proxyProvider,
-                                            const SkBitmap& bitmap,
+                                        const SkBitmap& bitmap,
                                             GrColorType ct,
                                             skgpu::Mipmapped mipmapped,
                                             SkBackingFit fit,

@@ -377,6 +377,8 @@ void SkRasterPipeline::appendLoad(SkColorType ct, const SkRasterPipeline_MemoryC
         case kSRGBA_8888_SkColorType:
             this->append(Op::load_8888, ctx);
             this->appendTransferFunction(*skcms_sRGB_TransferFunction());
+        default:
+            SkASSERT(false);
             break;
     }
 }
@@ -445,6 +447,8 @@ void SkRasterPipeline::appendLoadDst(SkColorType ct, const SkRasterPipeline_Memo
             this->append(Op::swap_src_dst);
             this->appendTransferFunction(*skcms_sRGB_TransferFunction());
             this->append(Op::swap_src_dst);
+        default:
+            SkASSERT(false);
             break;
     }
 }
@@ -507,6 +511,8 @@ void SkRasterPipeline::appendStore(SkColorType ct, const SkRasterPipeline_Memory
         case kSRGBA_8888_SkColorType:
             this->appendTransferFunction(*skcms_sRGB_Inverse_TransferFunction());
             this->append(Op::store_8888, ctx);
+        default:
+            SkASSERT(false);
             break;
     }
 }

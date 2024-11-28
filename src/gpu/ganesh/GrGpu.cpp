@@ -52,6 +52,13 @@ void GrGpu::disconnect(DisconnectType type) {}
 
 ////////////////////////////////////////////////////////////////////////////////
 
+static bool isAstc(GrColorType surfaceColorType) {
+    if((surfaceColorType >= GrColorType::kRGBA_ASTC_4x4) && (surfaceColorType <= GrColorType::kRGBA_ASTC_12x12)) {
+        return true;
+    }
+    return false;
+}
+
 static bool validate_texel_levels(SkISize dimensions, GrColorType texelColorType,
                                   const GrMipLevel* texels, int mipLevelCount, const GrCaps* caps) {
     SkASSERT(mipLevelCount > 0);
@@ -199,7 +206,7 @@ sk_sp<GrTexture> GrGpu::createTexture(SkISize dimensions,
                                       int texelLevelCount,
                                       std::string_view label) {
     TRACE_EVENT0("skia.gpu", TRACE_FUNC);
-    if (texelLevelCount) {
+    if (texelLevelCount && !isAstc(textureColorType)) {
         if (!validate_texel_levels(dimensions, srcColorType, texels, texelLevelCount,
                                    this->caps())) {
             return nullptr;
@@ -471,8 +478,10 @@ bool GrGpu::writePixels(GrSurface* surface,
     SkASSERT(surface);
     SkASSERT(!surface->framebufferOnly());
 
-    if (surface->readOnly()) {
-        return false;
+    if(!isAstc(surfaceColorType)) {
+        if (surface->readOnly()) {
+            return false;
+        }
     }
 
     if (mipLevelCount == 0) {
@@ -487,7 +496,7 @@ bool GrGpu::writePixels(GrSurface* surface,
         return false;
     }
 
-    if (!validate_texel_levels(rect.size(), srcColorType, texels, mipLevelCount, this->caps())) {
+    if (!isAstc(surfaceColorType) && !validate_texel_levels(rect.size(), srcColorType, texels, mipLevelCount, this->caps())) {
         return false;
     }
 

@@ -53,7 +53,22 @@ enum SkColorType : int {
     kSRGBA_8888_SkColorType,
     kR8_unorm_SkColorType,
 
-    kLastEnum_SkColorType     = kR8_unorm_SkColorType, //!< last valid value
+    kRGBA_ASTC_4x4_SkColorType,
+    kRGBA_ASTC_5x4_SkColorType,
+    kRGBA_ASTC_5x5_SkColorType,
+    kRGBA_ASTC_6x5_SkColorType,
+    kRGBA_ASTC_6x6_SkColorType,
+    kRGBA_ASTC_8x5_SkColorType,
+    kRGBA_ASTC_8x6_SkColorType,
+    kRGBA_ASTC_8x8_SkColorType,
+    kRGBA_ASTC_10x5_SkColorType,
+    kRGBA_ASTC_10x6_SkColorType,
+    kRGBA_ASTC_10x8_SkColorType,
+    kRGBA_ASTC_10x10_SkColorType,
+    kRGBA_ASTC_12x10_SkColorType,
+    kRGBA_ASTC_12x12_SkColorType,
+
+    kLastEnum_SkColorType     = kRGBA_ASTC_12x12_SkColorType, //!< last valid value
 
 #if SK_PMCOLOR_BYTE_ORDER(B,G,R,A)
     kN32_SkColorType          = kBGRA_8888_SkColorType,//!< native 32-bit BGRA encoding

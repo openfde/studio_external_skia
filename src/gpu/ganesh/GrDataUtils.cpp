@@ -224,6 +224,22 @@ static skgpu::Swizzle get_load_and_src_swizzle(GrColorType ct, SkRasterPipelineO
                                              swizzle = skgpu::Swizzle("rgb1");
                                              break;
 
+        case GrColorType::kRGBA_ASTC_4x4:
+        case GrColorType::kRGBA_ASTC_5x4:
+        case GrColorType::kRGBA_ASTC_5x5:
+        case GrColorType::kRGBA_ASTC_6x5:
+        case GrColorType::kRGBA_ASTC_6x6:
+        case GrColorType::kRGBA_ASTC_8x5:
+        case GrColorType::kRGBA_ASTC_8x6:
+        case GrColorType::kRGBA_ASTC_8x8:
+        case GrColorType::kRGBA_ASTC_10x5:
+        case GrColorType::kRGBA_ASTC_10x6:
+        case GrColorType::kRGBA_ASTC_10x8:
+        case GrColorType::kRGBA_ASTC_10x10:
+        case GrColorType::kRGBA_ASTC_12x10:
+        case GrColorType::kRGBA_ASTC_12x12:  *load = SkRasterPipelineOp::load_8888;
+                                             swizzle = skgpu::Swizzle("bgra");
+                                             break;
         // These are color types we don't expect to ever have to load.
         case GrColorType::kRGB_888:
         case GrColorType::kR_16:
@@ -324,6 +340,20 @@ static skgpu::Swizzle get_dst_swizzle_and_store(GrColorType ct, SkRasterPipeline
                                              swizzle = skgpu::Swizzle("r000");
                                              break;
 
+        case GrColorType::kRGBA_ASTC_4x4:
+        case GrColorType::kRGBA_ASTC_5x4:
+        case GrColorType::kRGBA_ASTC_5x5:
+        case GrColorType::kRGBA_ASTC_6x5:
+        case GrColorType::kRGBA_ASTC_6x6:
+        case GrColorType::kRGBA_ASTC_8x5:
+        case GrColorType::kRGBA_ASTC_8x6:
+        case GrColorType::kRGBA_ASTC_8x8:
+        case GrColorType::kRGBA_ASTC_10x5:
+        case GrColorType::kRGBA_ASTC_10x6:
+        case GrColorType::kRGBA_ASTC_10x8:
+        case GrColorType::kRGBA_ASTC_10x10:
+        case GrColorType::kRGBA_ASTC_12x10:
+        case GrColorType::kRGBA_ASTC_12x12:
         // These are color types we don't expect to ever have to store.
         case GrColorType::kRGB_888:  // This is handled specially in GrConvertPixels.
         case GrColorType::kUnknown:

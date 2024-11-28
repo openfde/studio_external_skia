@@ -96,7 +96,7 @@ static constexpr GrColorFormatDesc GrVkFormatDesc(VkFormat vkFormat) {
         // Compressed texture formats are not expected to have a description.
         case VK_FORMAT_ETC2_R8G8B8_UNORM_BLOCK: return GrColorFormatDesc::MakeInvalid();
         case VK_FORMAT_BC1_RGB_UNORM_BLOCK:     return GrColorFormatDesc::MakeInvalid();
-        case VK_FORMAT_BC1_RGBA_UNORM_BLOCK:    return GrColorFormatDesc::MakeInvalid();
+    case VK_FORMAT_BC1_RGBA_UNORM_BLOCK:    return GrColorFormatDesc::MakeInvalid();
 
         // This type only describes color channels.
         case VK_FORMAT_S8_UINT:            return GrColorFormatDesc::MakeInvalid();
