@@ -16,6 +16,46 @@
       "message": "Upstream from Meta. Thanks in advance for reviewing 😊",
       "revId": "56ae7b448707550a3259b7a7fab5cb9b33645cf5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916dfa45_9a5c4953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1703906
+      },
+      "writtenOn": "2024-12-11T13:17:33Z",
+      "side": 1,
+      "message": "In addition to my other comment, this is the wrong place to contribute this. This is Android\u0027s copy of Skia - it would need to be landed in the skia repo itself.\nhttps://skia.org/docs/dev/contrib/\nhttps://skia.googlesource.com/skia/\nChanges that do land in Skia are rolled into Android within a few days.",
+      "revId": "56ae7b448707550a3259b7a7fab5cb9b33645cf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbe61ba_f91af3fd",
+        "filename": "src/codec/SkAndroidCodec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1703906
+      },
+      "writtenOn": "2024-12-11T13:17:33Z",
+      "side": 1,
+      "message": "What is this type? It\u0027s not in any of the code repos I\u0027m aware of. I\u0027m surprised it compiles.",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "56ae7b448707550a3259b7a7fab5cb9b33645cf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
