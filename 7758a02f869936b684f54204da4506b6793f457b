@@ -51,6 +51,24 @@
       "parentUuid": "a97c6ef1_9940b34a",
       "revId": "7758a02f869936b684f54204da4506b6793f457b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b91ff0_bbbe045f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2024-12-11T15:55:45Z",
+      "side": 1,
+      "message": "Surfacing this into a CR-2 for visibility.",
+      "parentUuid": "cbded813_1f7e8893",
+      "revId": "7758a02f869936b684f54204da4506b6793f457b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
