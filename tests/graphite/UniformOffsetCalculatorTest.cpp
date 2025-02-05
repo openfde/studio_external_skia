@@ -130,6 +130,7 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorMetalArrayTest, r, CtsEnforcement::kApi
     EXPECT_ARRAY(SkSLType::kInt4,   /*alignment=*/16, /*stride=*/16, /*size=*/48);
     EXPECT_ARRAY(SkSLType::kFloat4, /*alignment=*/16, /*stride=*/16, /*size=*/48);
     EXPECT_ARRAY(SkSLType::kHalf4,  /*alignment=*/8,  /*stride=*/8,  /*size=*/24);
+<<<<<<< HEAD
 
     // float2x2[3], half2x2[3]
     EXPECT_ARRAY(SkSLType::kFloat2x2, /*alignment=*/8, /*stride=*/16, /*size=*/48);
@@ -137,6 +138,15 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorMetalArrayTest, r, CtsEnforcement::kApi
 
     // float3x3[3], half3x3[3]
     EXPECT_ARRAY(SkSLType::kFloat3x3, /*alignment=*/16, /*stride=*/48, /*size=*/144);
+=======
+                        "struct stride must be a multiple of alignment");         \
+    } while (0)
+
+DEF_GRAPHITE_TEST(UniformOffsetCalculatorMetalBasicTypesTest, r, CtsEnforcement::kApiLevel_202404) {
+    constexpr Layout kLayout = Layout::kMetal;
+
+    // scalars: int, float, half (unsigned types are disallowed)
+>>>>>>> PATCH
     EXPECT_ARRAY(SkSLType::kHalf3x3,  /*alignment=*/8,  /*stride=*/24, /*size=*/72);
 
     // float4x4[3], half4x4[3]
@@ -156,6 +166,7 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd430BasicTypesTest, r, CtsEnforcement
     EXPECT(SkSLType::kInt2,    /*alignment=*/8, /*size=*/8);
     EXPECT(SkSLType::kFloat2,  /*alignment=*/8, /*size=*/8);
     EXPECT(SkSLType::kHalf2,   /*alignment=*/8, /*size=*/8);
+<<<<<<< HEAD
 
     // int3, float3, half3 (size is not rounded up for non-arrays of vec3s)
     EXPECT(SkSLType::kInt3,    /*alignment=*/16, /*size=*/12);
@@ -163,6 +174,15 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd430BasicTypesTest, r, CtsEnforcement
     EXPECT(SkSLType::kHalf3,   /*alignment=*/16, /*size=*/12);
 
     // int4, float4, half4
+=======
+    EXPECT(SkSLType::kHalf4x4,  /*alignment=*/8,  /*size=*/32);
+}
+
+DEF_GRAPHITE_TEST(UniformOffsetCalculatorMetalArrayTest, r, CtsEnforcement::kApiLevel_202404) {
+    constexpr Layout kLayout = Layout::kMetal;
+    constexpr int kCount = 3;
+
+>>>>>>> PATCH
     EXPECT(SkSLType::kInt4,    /*alignment=*/16, /*size=*/16);
     EXPECT(SkSLType::kFloat4,  /*alignment=*/16, /*size=*/16);
     EXPECT(SkSLType::kHalf4,   /*alignment=*/16, /*size=*/16);
@@ -212,6 +232,7 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd430ArrayTest, r, CtsEnforcement::kAp
     EXPECT_ARRAY(SkSLType::kFloat3x3, /*alignment=*/16, /*stride=*/48, /*size=*/144);
     EXPECT_ARRAY(SkSLType::kHalf3x3,  /*alignment=*/16, /*stride=*/48, /*size=*/144);
 
+<<<<<<< HEAD
     // float4x4[3], half4x4[3]
     EXPECT_ARRAY(SkSLType::kFloat4x4, /*alignment=*/16, /*stride=*/64, /*size=*/192);
     EXPECT_ARRAY(SkSLType::kHalf4x4,  /*alignment=*/16, /*stride=*/64, /*size=*/192);
@@ -219,6 +240,15 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd430ArrayTest, r, CtsEnforcement::kAp
 
 DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd140BasicTypesTest, r, CtsEnforcement::kApiLevel_V) {
     constexpr Layout kLayout = Layout::kStd140;
+=======
+                                                                    SkSLType::kInt);
+}
+
+DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd430BasicTypesTest, r, CtsEnforcement::kApiLevel_202404) {
+    constexpr Layout kLayout = Layout::kStd430;
+
+    // scalars: int, float, half (unsigned types are disallowed)
+>>>>>>> PATCH
 
     // scalars: int, float, half (unsigned types are disallowed)
     EXPECT(SkSLType::kInt,    /*alignment=*/4, /*size=*/4);
@@ -238,6 +268,7 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd140BasicTypesTest, r, CtsEnforcement
     // int4, float4, half4
     EXPECT(SkSLType::kInt4,    /*alignment=*/16, /*size=*/16);
     EXPECT(SkSLType::kFloat4,  /*alignment=*/16, /*size=*/16);
+<<<<<<< HEAD
     EXPECT(SkSLType::kHalf4,   /*alignment=*/16, /*size=*/16);
 
     // float2x2, half2x2
@@ -245,6 +276,15 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd140BasicTypesTest, r, CtsEnforcement
     EXPECT(SkSLType::kHalf2x2,  /*alignment=*/16, /*size=*/32);
 
     // float3x3, half3x3
+=======
+    EXPECT(SkSLType::kHalf4x4,  /*alignment=*/16, /*size=*/64);
+}
+
+DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd430ArrayTest, r, CtsEnforcement::kApiLevel_202404) {
+    constexpr Layout kLayout = Layout::kStd430;
+    constexpr int    kCount  = 3;
+
+>>>>>>> PATCH
     EXPECT(SkSLType::kFloat3x3, /*alignment=*/16,  /*size=*/48);
     EXPECT(SkSLType::kHalf3x3,  /*alignment=*/16,  /*size=*/48);
 
@@ -291,3 +331,23 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd140ArrayTest, r, CtsEnforcement::kAp
 }
 
 }  // namespace
+<<<<<<< HEAD
+=======
+                                                                    SkSLType::kInt);
+}
+
+DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd140BasicTypesTest, r, CtsEnforcement::kApiLevel_202404) {
+    constexpr Layout kLayout = Layout::kStd140;
+
+    // scalars: int, float, half (unsigned types are disallowed)
+>>>>>>> PATCH
+<<<<<<< HEAD
+=======
+    EXPECT(SkSLType::kHalf4x4,  /*alignment=*/16, /*size=*/64);
+}
+
+DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd140ArrayTest, r, CtsEnforcement::kApiLevel_202404) {
+    constexpr Layout kLayout = Layout::kStd140;
+    constexpr int    kCount  = 3;
+
+>>>>>>> PATCH

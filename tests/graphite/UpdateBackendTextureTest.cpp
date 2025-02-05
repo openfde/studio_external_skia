@@ -182,6 +182,7 @@ DEF_GRAPHITE_TEST_FOR_RENDERING_CONTEXTS(UpdateImageBackendTextureTest, reporter
 
     constexpr SkColor4f kColorsNew[6] = {
         { 1.0f, 1.0f, 0.0f, 0.2f },  // Y
+<<<<<<< HEAD
         { 1.0f, 0.0f, 0.0f, 1.0f },  // R
         { 0.0f, 1.0f, 0.0f, 0.9f },  // G
         { 0.0f, 0.0f, 1.0f, 0.7f },  // B
@@ -189,6 +190,15 @@ DEF_GRAPHITE_TEST_FOR_RENDERING_CONTEXTS(UpdateImageBackendTextureTest, reporter
         { 1.0f, 0.0f, 1.0f, 0.3f },  // M
     };
 
+=======
+} // anonymous namespace
+
+DEF_GRAPHITE_TEST_FOR_RENDERING_CONTEXTS(UpdateImageBackendTextureTest, reporter, context,
+                                         CtsEnforcement::kApiLevel_202404) {
+    const Caps* caps = context->priv().caps();
+    std::unique_ptr<Recorder> recorder = context->makeRecorder();
+
+>>>>>>> PATCH
     // TODO: test more than just RGBA8
     for (SkColorType ct : { kRGBA_8888_SkColorType }) {
         for (bool withMips : { true, false }) {

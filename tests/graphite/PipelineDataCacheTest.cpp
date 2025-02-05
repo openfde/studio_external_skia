@@ -13,6 +13,7 @@
 #include "src/gpu/graphite/PipelineDataCache.h"
 #include "src/gpu/graphite/RecorderPriv.h"
 #include "src/gpu/graphite/Uniform.h"
+<<<<<<< HEAD
 
 using namespace skgpu::graphite;
 
@@ -20,6 +21,15 @@ DEF_GRAPHITE_TEST_FOR_ALL_CONTEXTS(PipelineDataCacheTest, reporter, context,
                                    CtsEnforcement::kApiLevel_V) {
     std::unique_ptr<Recorder> recorder = context->makeRecorder();
 
+=======
+using namespace skgpu::graphite;
+
+DEF_GRAPHITE_TEST_FOR_ALL_CONTEXTS(PipelineDataCacheTest, reporter, context,
+                                   CtsEnforcement::kApiLevel_202404) {
+    UniformDataCache cache;
+
+    REPORTER_ASSERT(reporter, cache.count() == 0);
+>>>>>>> PATCH
     auto cache = recorder->priv().uniformDataCache();
 
     REPORTER_ASSERT(reporter, cache->count() == 0);

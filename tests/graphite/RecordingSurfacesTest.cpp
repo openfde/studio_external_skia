@@ -101,6 +101,7 @@ DEF_GRAPHITE_TEST_FOR_ALL_CONTEXTS(RecordingSurfacesTestClear, reporter, context
 
     auto draw = [](SkCanvas* canvas) { canvas->clear(SkColors::kRed); };
 
+<<<<<<< HEAD
     std::vector<Expectation> expectations = {{0, 0, SkColors::kRed},
                                              {4, 0, SkColors::kTransparent}};
 
@@ -108,6 +109,15 @@ DEF_GRAPHITE_TEST_FOR_ALL_CONTEXTS(RecordingSurfacesTestClear, reporter, context
 }
 
 // Tests that writePixels is translated correctly when replayed with an offset.
+=======
+
+// Tests that clear does not clear an entire replayed-to surface if recorded onto a smaller surface.
+DEF_GRAPHITE_TEST_FOR_ALL_CONTEXTS(RecordingSurfacesTestClear, reporter, context,
+                                   CtsEnforcement::kApiLevel_202404) {
+    SkISize surfaceSize = SkISize::Make(8, 4);
+    SkISize recordingSize = SkISize::Make(4, 4);
+
+>>>>>>> PATCH
 DEF_GRAPHITE_TEST_FOR_ALL_CONTEXTS(RecordingSurfacesTestWritePixels, reporter, context,
                                    CtsEnforcement::kApiLevel_V) {
     SkBitmap bitmap;
@@ -131,7 +141,7 @@ DEF_GRAPHITE_TEST_FOR_ALL_CONTEXTS(RecordingSurfacesTestWritePixels, reporter, c
 
 // Tests that the result of writePixels is cropped correctly when offscreen.
 DEF_GRAPHITE_TEST_FOR_ALL_CONTEXTS(RecordingSurfacesTestWritePixelsOffscreen, reporter, context,
-                                   CtsEnforcement::kApiLevel_V) {
+                                   CtsEnforcement::kApiLevel_202404) {
     SkBitmap bitmap;
     bitmap.allocN32Pixels(4, 4, true);
     SkCanvas bitmapCanvas(bitmap);
@@ -141,6 +151,7 @@ DEF_GRAPHITE_TEST_FOR_ALL_CONTEXTS(RecordingSurfacesTestWritePixelsOffscreen, re
     paint.setColor(SkColors::kGreen);
     bitmapCanvas.drawIRect(SkIRect::MakeXYWH(2, 2, 2, 2), paint);
 
+<<<<<<< HEAD
     SkISize surfaceSize = SkISize::Make(4, 4);
     SkISize recordingSize = SkISize::Make(4, 4);
     SkISize replayOffset = SkISize::Make(-2, -2);
@@ -148,6 +159,15 @@ DEF_GRAPHITE_TEST_FOR_ALL_CONTEXTS(RecordingSurfacesTestWritePixelsOffscreen, re
     auto draw = [&bitmap](SkCanvas* canvas) { canvas->writePixels(bitmap, 0, 0); };
 
     std::vector<Expectation> expectations = {{0, 0, SkColors::kGreen}};
+=======
+
+// Tests that writePixels is translated correctly when replayed with an offset.
+DEF_GRAPHITE_TEST_FOR_ALL_CONTEXTS(RecordingSurfacesTestWritePixels, reporter, context,
+                                   CtsEnforcement::kApiLevel_202404) {
+    SkBitmap bitmap;
+    bitmap.allocN32Pixels(4, 4, true);
+    SkCanvas bitmapCanvas(bitmap);
+>>>>>>> PATCH
 
     run_test(reporter, context, surfaceSize, recordingSize, replayOffset, draw, expectations);
 }
