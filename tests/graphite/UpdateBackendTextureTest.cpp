@@ -185,7 +185,25 @@ void check_levels(skiatest::Reporter* reporter,
 } // anonymous namespace
 
 DEF_GRAPHITE_TEST_FOR_RENDERING_CONTEXTS(UpdateImageBackendTextureTest, reporter, context,
+<<<<<<< HEAD   (a446d9 Merge "Merge 24Q4 into AOSP main" into main)
                                          CtsEnforcement::kApiLevel_V) {
+||||||| BASE
+                                         CtsEnforcement::kApiLevel_V) {
+    // TODO: Remove this check once Vulkan supports creating default TexutreInfo from caps and we
+    // implement createBackendTexture.
+    if (context->backend() == BackendApi::kVulkan) {
+        return;
+    }
+
+=======
+                                         CtsEnforcement::kApiLevel_202404) {
+    // TODO: Remove this check once Vulkan supports creating default TexutreInfo from caps and we
+    // implement createBackendTexture.
+    if (context->backend() == BackendApi::kVulkan) {
+        return;
+    }
+
+>>>>>>> CHANGE (dfecac Correct CtsEnforcement::kApiLevel_V to kApiLevel_202404)
     const Caps* caps = context->priv().caps();
     std::unique_ptr<Recorder> recorder = context->makeRecorder();
 
