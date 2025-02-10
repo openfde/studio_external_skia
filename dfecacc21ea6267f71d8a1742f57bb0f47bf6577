@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19356914_efe4043c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2025-02-10T20:40:41Z",
+      "side": 1,
+      "message": "This is a cherrypick of https://skia-review.googlesource.com/c/skia/+/947556 to the branch where the fix is actually needed for CTS 15",
+      "revId": "dfecacc21ea6267f71d8a1742f57bb0f47bf6577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
