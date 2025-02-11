@@ -186,6 +186,22 @@ void check_levels(skiatest::Reporter* reporter,
 
 DEF_GRAPHITE_TEST_FOR_RENDERING_CONTEXTS(UpdateImageBackendTextureTest, reporter, context,
                                          CtsEnforcement::kApiLevel_202404) {
+<<<<<<< HEAD   (4c119a Merge changes If449869b,I51a1791f into main)
+||||||| BASE
+    // TODO: Remove this check once Vulkan supports creating default TexutreInfo from caps and we
+    // implement createBackendTexture.
+    if (context->backend() == BackendApi::kVulkan) {
+        return;
+    }
+
+=======
+    // TODO: Remove this check once Vulkan supports creating default TexutreInfo from caps and we
+    // implement createBackendTexture.
+    if (context->backend() == BackendApi::kVulkan) {
+        return;
+    }
+
+>>>>>>> BRANCH (0263b2 Correct CtsEnforcement::kApiLevel_V to kApiLevel_202404)
     const Caps* caps = context->priv().caps();
     std::unique_ptr<Recorder> recorder = context->makeRecorder();
 

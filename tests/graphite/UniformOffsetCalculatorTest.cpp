@@ -89,6 +89,7 @@ static AlignmentAndSize calculate_struct_alignment_and_size(
                         stride);                                                      \
     } while (0)
 
+<<<<<<< HEAD   (4c119a Merge changes If449869b,I51a1791f into main)
 #define EXPECT_STRUCT(expectedAlignment, expectedSize, ...)                      \
     do {                                                                         \
         auto [alignment, size] = calculate_struct_alignment_and_size(            \
@@ -133,6 +134,9 @@ static AlignmentAndSize calculate_struct_alignment_and_size(
                         "struct stride must be a multiple of alignment");         \
     } while (0)
 
+||||||| BASE
+=======
+>>>>>>> BRANCH (0263b2 Correct CtsEnforcement::kApiLevel_V to kApiLevel_202404)
 DEF_GRAPHITE_TEST(UniformOffsetCalculatorMetalBasicTypesTest, r, CtsEnforcement::kApiLevel_202404) {
     constexpr Layout kLayout = Layout::kMetal;
 
@@ -206,6 +210,7 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorMetalArrayTest, r, CtsEnforcement::kApi
     EXPECT_ARRAY(SkSLType::kHalf4x4,  /*alignment=*/8,  /*stride=*/32, /*size=*/96);
 }
 
+<<<<<<< HEAD   (4c119a Merge changes If449869b,I51a1791f into main)
 DEF_GRAPHITE_TEST(UniformOffsetCalculatorMetalStructTest, r, CtsEnforcement::kNextRelease) {
     constexpr Layout kLayout = Layout::kMetal;
     constexpr int    kCount  = 3;
@@ -235,6 +240,9 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorMetalStructTest, r, CtsEnforcement::kNe
                                                                     SkSLType::kInt);
 }
 
+||||||| BASE
+=======
+>>>>>>> BRANCH (0263b2 Correct CtsEnforcement::kApiLevel_V to kApiLevel_202404)
 DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd430BasicTypesTest, r, CtsEnforcement::kApiLevel_202404) {
     constexpr Layout kLayout = Layout::kStd430;
 
@@ -308,6 +316,7 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd430ArrayTest, r, CtsEnforcement::kAp
     EXPECT_ARRAY(SkSLType::kHalf4x4,  /*alignment=*/16, /*stride=*/64, /*size=*/192);
 }
 
+<<<<<<< HEAD   (4c119a Merge changes If449869b,I51a1791f into main)
 DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd430StructTest, r, CtsEnforcement::kNextRelease) {
     constexpr Layout kLayout = Layout::kStd430;
     constexpr int    kCount  = 3;
@@ -337,6 +346,9 @@ DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd430StructTest, r, CtsEnforcement::kN
                                                                     SkSLType::kInt);
 }
 
+||||||| BASE
+=======
+>>>>>>> BRANCH (0263b2 Correct CtsEnforcement::kApiLevel_V to kApiLevel_202404)
 DEF_GRAPHITE_TEST(UniformOffsetCalculatorStd140BasicTypesTest, r, CtsEnforcement::kApiLevel_202404) {
     constexpr Layout kLayout = Layout::kStd140;
 
