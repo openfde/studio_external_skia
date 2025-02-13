@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4b6d14_edb249d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2025-02-13T21:32:28Z",
+      "side": 1,
+      "message": "Hi, ignore me if you\u0027re just debugging, but just a friendly early heads up that `external/skia` only accepts contributions to Skia\u0027s upstream repository, which then get copied into Android\u0027s internal `main` branch.\n\nSee https://skia.org/docs/dev/contrib/submit/ for more info, or LMK if you\u0027d like help with upstreaming a change. :-)\n\n(CR-2 in lieu of `OWNERS` restrictions)",
+      "revId": "353c9898628a8b337e480b8ee472e20c046c51be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
