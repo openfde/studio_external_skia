@@ -21,6 +21,7 @@
 #include "src/gpu/ganesh/vk/GrVkGpu.h"
 #include "src/gpu/vk/VulkanInterface.h"
 #include "src/gpu/vk/VulkanUtilsPriv.h"
+#include "vndk/hardware_buffer.h"
 
 #include <android/hardware_buffer.h>
 
@@ -73,6 +74,10 @@ GrBackendFormat GetVulkanBackendFormat(GrDirectContext* dContext, AHardwareBuffe
             break;
         }
 #endif
+        case AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM: {
+            bufferVkFormat = VK_FORMAT_B8G8R8A8_UNORM;
+            break;
+        }
         default: {
             if (requireKnownFormat) {
                 return GrBackendFormat();
