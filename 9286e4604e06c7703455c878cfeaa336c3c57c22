@@ -16,6 +16,23 @@
       "message": "We shouldn\u0027t land this here, but in the Skia repo directly. https://skia.org/docs/dev/contrib/",
       "revId": "9286e4604e06c7703455c878cfeaa336c3c57c22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1deda268_8df7307d",
+        "filename": "src/gpu/ganesh/image/SkImage_RasterPinnable.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2000200
+      },
+      "writtenOn": "2025-09-26T07:26:43Z",
+      "side": 1,
+      "message": "good",
+      "revId": "9286e4604e06c7703455c878cfeaa336c3c57c22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
